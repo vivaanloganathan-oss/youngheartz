@@ -31,6 +31,8 @@ import { HeartDiagram } from "@/components/heart/heart-diagram";
 import { warningSigns } from "@/content/warning-signs";
 import { facts } from "@/content/labs";
 import { getReference } from "@/content/references";
+import { homeRisk, homeRiskSources } from "@/content/screening";
+import { BarChart } from "@/components/stats/bar-chart";
 
 const journey = [
   { href: "/explore-your-heart", icon: HeartPulse, title: "Explore", text: "Learn the chambers, valves, and vessels, and follow blood around the body.", cta: "Explore your heart" },
@@ -98,6 +100,117 @@ export default function Home() {
           </div>
         </Container>
       </div>
+
+      {/* EYE OPENER: the numbers, who is at risk, first steps */}
+      <Section aria-labelledby="numbers-heading">
+        <Container>
+          <SectionHeading
+            id="numbers-heading"
+            eyebrow="Why this matters"
+            title={
+              <>
+                The hidden risk on <span className="text-red-ink">every team</span>
+              </>
+            }
+            intro="Sudden cardiac arrest in young athletes is rare. When it happens, it is often the very first sign of a heart condition no one knew about."
+          />
+
+          {/* 1. It strikes without warning */}
+          <div className="mt-10">
+            <h3 className="font-display text-2xl font-bold uppercase">1. It often strikes without warning</h3>
+            <ul className="mt-4 grid gap-5 sm:grid-cols-3">
+              {[
+                { stat: "~43", text: "young U.S. competitive athletes die of sudden cardiac causes every year. That's a minimum: no official count exists.", source: "peterson-2021" },
+                { stat: "1 in 2", text: "cardiac arrests in young athletes is fatal (173 of 331 confirmed cases).", source: "peterson-2021" },
+                { stat: "80%", text: "of young people in the UK who died suddenly from an undiagnosed heart condition had no warning signs.", source: "cry-uk" },
+              ].map((f) => {
+                const ref = getReference(f.source);
+                return (
+                  <li key={f.stat}>
+                    <Card className="flex h-full flex-col">
+                      <p className="font-display text-6xl font-extrabold leading-none text-red-ink">{f.stat}</p>
+                      <p className="mt-3 flex-1 text-fg-muted">{f.text}</p>
+                      <a href={ref.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-6 items-center text-xs text-fg-muted underline underline-offset-2 hover:text-fg">
+                        Source: {ref.organization}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </Card>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* 2. Who is most at risk, and why */}
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="space-y-3">
+              <h3 className="font-display text-2xl font-bold uppercase">2. Who is most at risk</h3>
+              <BarChart
+                title="Cardiac arrest or death, U.S. athletes"
+                unit="per 100,000 athletes per year"
+                data={homeRisk}
+                tone="heart"
+                highlight={0}
+              />
+              <SourceList ids={homeRiskSources} />
+            </div>
+            <div className="space-y-3">
+              <h3 className="font-display text-2xl font-bold uppercase">…and why</h3>
+              <Card className="space-y-4">
+                {[
+                  { k: "Boys", v: "High school boys face about 5 times the risk of girls, and 84% of cases nationally are male." },
+                  { k: "Teens", v: "62% of cardiac arrests in young U.S. athletes happen in high school, when hidden conditions often start to show." },
+                  { k: "Hidden hearts", v: "The top causes are conditions people don't know they have: hypertrophic cardiomyopathy (often inherited) and coronary artery anomalies (present from birth). A standard physical usually can't detect them." },
+                  { k: "Intense effort", v: "Hard training and competition can trigger a dangerous heart rhythm in someone with one of these conditions." },
+                ].map(({ k, v }) => (
+                  <div key={k} className="flex gap-3">
+                    <HeartPulse aria-hidden className="mt-1 size-5 shrink-0 text-red-ink" />
+                    <p>
+                      <strong>{k}.</strong> <span className="text-fg-muted">{v}</span>
+                    </p>
+                  </div>
+                ))}
+                <SourceList ids={["peterson-2021", "harmon-2016"]} />
+              </Card>
+            </div>
+          </div>
+
+          {/* 3. What to do first */}
+          <div className="mt-14 rounded-3xl border-2 border-heart bg-heart/5 p-6 sm:p-8">
+            <h3 className="font-display text-3xl font-extrabold uppercase">3. Your first step, today</h3>
+            <p className="mt-2 max-w-3xl text-fg-muted">
+              Where young athletes are screened with an ECG, deaths fall. In Italy they dropped <strong className="text-fg">89%</strong>.
+              And at U.S. high schools with AED programs, <strong className="text-fg">16 of 18</strong> student-athletes who had a cardiac
+              arrest during exercise survived. You can start protecting yourself or your child now:
+            </p>
+            <ol className="mt-6 grid gap-4 md:grid-cols-3">
+              {[
+                { title: "Ask your family", text: "Has anyone had an inherited heart condition, or died suddenly before age 50? Write it down and tell your doctor." },
+                { title: "Ask your doctor", text: "At the next check-up or sports physical, ask about a heart-history questionnaire and whether an ECG is right for you or your child." },
+                { title: "Never ignore the signs", text: "Fainting or chest pain during exercise means stop and get checked. Learn CPR and find out where the AED is at your school." },
+              ].map((s, i) => (
+                <li key={s.title} className="rounded-2xl border border-line bg-bg-elev p-5">
+                  <span className="font-display text-4xl font-extrabold text-red-ink">{i + 1}</span>
+                  <p className="mt-1 font-display text-xl font-bold uppercase">{s.title}</p>
+                  <p className="mt-1 text-sm text-fg-muted">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href="/by-the-numbers">
+                See all the numbers <ArrowRight aria-hidden className="size-4" />
+              </ButtonLink>
+              <ButtonLink href="/resources" variant="secondary">
+                Parent & coach checklists
+              </ButtonLink>
+              <ButtonLink href="/warning-signs" variant="secondary">
+                Know the warning signs
+              </ButtonLink>
+            </div>
+            <SourceList ids={["corrado-2006", "drezner-2013"]} className="mt-6" />
+          </div>
+        </Container>
+      </Section>
 
       {/* A. WHY YOUR HEART MATTERS */}
       <Section aria-labelledby="why-heading">

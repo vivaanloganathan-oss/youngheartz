@@ -172,3 +172,14 @@ export const debate: { question: string; answer: string }[] = [
       "Cost estimates vary widely. Adding an ECG to an existing check-up costs less than a separate screening program, but who pays is still debated.",
   },
 ];
+
+/* ---------- Home page "eye opener" (subset of the stats above) ---------- */
+
+/** Who is most at risk: sudden cardiac arrest/death per 100,000 athletes per year. */
+export const homeRisk: BarDatum[] = [
+  { label: "College Division I men's basketball", value: 19.2, note: "About 13× the high school average" },
+  { label: "High school boys", value: 2.2, note: "About 5× high school girls" },
+  { label: "All high school athletes", value: 1.5 },
+  { label: "High school girls", value: 0.4 },
+];
+export const homeRiskSources = ["harmon-2015", "harmon-2016"];
