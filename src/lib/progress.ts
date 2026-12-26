@@ -22,6 +22,10 @@ export interface Progress {
   quizzes: Record<string, QuizResult>;
   topicChecks: Record<string, boolean>;
   labsVisited: Record<string, boolean>;
+  /** Find & Treat scenarios the visitor has opened. Added later; older saves default to {}. */
+  scenariosExplored: Record<string, boolean>;
+  /** Last Find & Treat scenario opened, for "continue where you left off". */
+  lastScenario: string | null;
 }
 
 const EMPTY: Progress = {
@@ -29,6 +33,8 @@ const EMPTY: Progress = {
   quizzes: {},
   topicChecks: {},
   labsVisited: {},
+  scenariosExplored: {},
+  lastScenario: null,
 };
 
 const listeners = new Set<() => void>();
@@ -46,7 +52,15 @@ function read(): Progress {
   cachedRaw = raw;
   try {
     const parsed = raw ? (JSON.parse(raw) as Partial<Progress>) : null;
-    cachedValue = parsed && parsed.version === 1 ? { ...EMPTY, ...parsed } as Progress : EMPTY;
+    cachedValue =
+      parsed && parsed.version === 1
+        ? ({
+            ...EMPTY,
+            ...parsed,
+            scenariosExplored: parsed.scenariosExplored ?? {},
+            lastScenario: typeof parsed.lastScenario === "string" ? parsed.lastScenario : null,
+          } as Progress)
+        : EMPTY;
   } catch {
     cachedValue = EMPTY;
   }
@@ -110,9 +124,17 @@ export function useProgress() {
     );
   }, []);
 
+  const markScenarioExplored = useCallback((id: string) => {
+    update((p) =>
+      p.scenariosExplored[id] && p.lastScenario === id
+        ? p
+        : { ...p, scenariosExplored: { ...p.scenariosExplored, [id]: true }, lastScenario: id },
+    );
+  }, []);
+
   const reset = useCallback(() => write(EMPTY), []);
 
-  return { progress, recordQuiz, markTopicCheck, markLabVisited, reset };
+  return { progress, recordQuiz, markTopicCheck, markLabVisited, markScenarioExplored, reset };
 }
 
 /** True once the component is running in the browser (avoids SSR/client mismatches). */

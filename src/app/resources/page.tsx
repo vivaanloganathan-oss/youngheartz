@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Megaphone, Users } from "lucide-react";
 import { Container, PageHero, ReviewBadge, Section, SectionHeading, SourceList } from "@/components/ui";
@@ -55,6 +56,13 @@ export default function ResourcesPage() {
             <SectionHeading id="parents-heading" eyebrow="Parents & guardians" title="Supporting your athlete" />
             <GuideDownload title="YoungHeartz — Parent & Guardian Guide" sections={parentGuide} filename="heart-lab-parent-guide.txt" />
           </div>
+          <p className="mt-4 text-base text-fg-muted">
+            Preparing for a check-up or a new diagnosis?{" "}
+            <Link href="/find-and-treat" className="font-semibold text-brand-ink underline underline-offset-2">
+              Explore how heart conditions are found and treated
+            </Link>
+            .
+          </p>
           <div className="mt-10">
             <Guide sections={parentGuide} />
           </div>

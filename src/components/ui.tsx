@@ -177,12 +177,21 @@ export function SimulationLabel({ children }: { children?: ReactNode }) {
   );
 }
 
-export function SourceList({ ids, className }: { ids: string[]; className?: string }) {
+export function SourceList({
+  ids,
+  className,
+  comfortable = false,
+}: {
+  ids: string[];
+  className?: string;
+  /** Larger text and 44px-tall links, for touch-heavy pages. */
+  comfortable?: boolean;
+}) {
   if (ids.length === 0) return null;
   return (
-    <div className={cx("text-xs text-fg-muted", className)}>
+    <div className={cx(comfortable ? "text-sm text-fg-muted" : "text-xs text-fg-muted", className)}>
       <p className="font-semibold uppercase tracking-wider">Sources</p>
-      <ul className="mt-1 space-y-1">
+      <ul className={comfortable ? "mt-1" : "mt-1 space-y-1"}>
         {ids.map((id) => {
           const ref = getReference(id);
           return (
@@ -191,7 +200,10 @@ export function SourceList({ ids, className }: { ids: string[]; className?: stri
                 href={ref.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center gap-1 py-0.5 underline decoration-line underline-offset-2 hover:text-fg"
+                className={cx(
+                  "inline-flex items-center gap-1 underline decoration-line underline-offset-2 hover:text-fg",
+                  comfortable ? "min-h-11 py-2" : "min-h-6 py-0.5",
+                )}
               >
                 {ref.organization}: {ref.title}
                 <ExternalLink aria-hidden className="mt-0.5 size-3 shrink-0" />
@@ -228,20 +240,25 @@ export function PageHero({
   title,
   intro,
   children,
+  compact = false,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro: ReactNode;
   children?: ReactNode;
+  /** Less vertical padding (keeps the hero short on phones). */
+  compact?: boolean;
 }) {
   return (
     <div data-theme="dark" className="relative overflow-hidden bg-gradient-to-br from-navy to-navy-2 text-white">
-      <Container className="relative py-16 sm:py-20">
+      <Container className={cx("relative", compact ? "py-10 sm:py-14" : "py-16 sm:py-20")}>
         <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-cyan">{eyebrow}</p>
         <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl">
           {title}
         </h1>
-        <div className="mt-5 max-w-2xl text-lg text-white/80 text-pretty">{intro}</div>
+        <div className={cx("max-w-2xl text-white/80 text-pretty", compact ? "mt-4 text-base sm:text-lg" : "mt-5 text-lg")}>
+          {intro}
+        </div>
         {children && <div className="mt-8">{children}</div>}
       </Container>
     </div>

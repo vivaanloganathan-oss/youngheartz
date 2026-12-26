@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronDown, Dumbbell, FlaskConical, Star } from "lucide-react";
 import { Callout, Container, PageHero, ReviewBadge, Section, SourceList } from "@/components/ui";
@@ -47,7 +48,11 @@ export default function AthleteHealthPage() {
           <div className="space-y-6">
             <Callout tone="info" title="Everyone's heart is different">
               Heart rates vary a lot between healthy people. Numbers on this page are examples, not targets — and no
-              heart-rate number can rule out a heart condition. <strong>Symptoms always matter.</strong>
+              heart-rate number can rule out a heart condition. <strong>Symptoms always matter.</strong>{" "}
+              <Link href="/find-and-treat" className="font-semibold text-brand-ink underline underline-offset-2">
+                Learn how hidden heart conditions are found and treated
+              </Link>
+              .
             </Callout>
 
             {topics.map((t) => (

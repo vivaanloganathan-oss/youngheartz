@@ -31,7 +31,7 @@ export function ThemeToggle() {
           localStorage.setItem(THEME_KEY, next);
         } catch {}
       }}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg-muted hover:border-brand hover:text-fg"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-line text-fg-muted hover:border-brand hover:text-fg"
       aria-label={theme ? `Switch to ${next} mode` : "Toggle color theme"}
     >
       {theme === "light" ? <Moon aria-hidden className="size-4" /> : <Sun aria-hidden className="size-4" />}

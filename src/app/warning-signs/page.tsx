@@ -28,6 +28,14 @@ export const metadata: Metadata = {
     "Heart symptoms student-athletes should never ignore, what to do about them, and how to respond to a cardiac emergency.",
 };
 
+/** Warning Signs condition → Find & Treat scenario. */
+const scenarioFor: Record<string, string> = {
+  hcm: "hcm",
+  "inherited-arrhythmias": "long-qt",
+  myocarditis: "myocarditis",
+  congenital: "coronary-anomaly",
+};
+
 const stepIcons = { recognize: Eye, call: Phone, cpr: HeartPulse, aed: Zap, eap: ClipboardList } as const;
 
 export default function WarningSignsPage() {
@@ -167,11 +175,18 @@ export default function WarningSignsPage() {
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
-                  {c.id === "congenital" && (
-                    <ButtonLink href="/congenital-heart-conditions" variant="secondary">
-                      Congenital heart conditions in athletes
-                    </ButtonLink>
-                  )}
+                  <div className="flex flex-wrap gap-3">
+                    {scenarioFor[c.id] && (
+                      <ButtonLink href={`/find-and-treat?condition=${scenarioFor[c.id]}`} variant="secondary">
+                        How it&apos;s found and treated
+                      </ButtonLink>
+                    )}
+                    {c.id === "congenital" && (
+                      <ButtonLink href="/congenital-heart-conditions" variant="secondary">
+                        Congenital heart conditions in athletes
+                      </ButtonLink>
+                    )}
+                  </div>
                   <SourceList ids={c.sources} />
                 </div>
               </details>

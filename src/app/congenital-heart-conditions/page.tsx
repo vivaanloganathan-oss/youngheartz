@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { AlertOctagon, CheckCircle2, HeartHandshake, Phone } from "lucide-react";
 import {
@@ -135,6 +136,13 @@ export default function CongenitalPage() {
           <div className="mt-10">
             <HeartTests />
           </div>
+          <p className="mt-6 text-base text-fg-muted">
+            Some differences present from birth, like a misplaced coronary artery, may not show up on an EKG.{" "}
+            <Link href="/find-and-treat?condition=coronary-anomaly" className="font-semibold text-brand-ink underline underline-offset-2">
+              See how doctors find and treat it
+            </Link>
+            .
+          </p>
         </Container>
       </Section>
 

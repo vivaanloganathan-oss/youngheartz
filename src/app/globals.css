@@ -71,6 +71,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Updated at runtime by SiteHeader; this is the fallback before hydration. */
+  --header-h: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {

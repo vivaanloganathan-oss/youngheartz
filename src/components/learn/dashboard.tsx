@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Circle, FlaskConical, ListChecks, Trash2, Trophy } from "lucide-react";
+import { ArrowRight, CheckCircle2, Circle, FlaskConical, ListChecks, Route, Trash2, Trophy } from "lucide-react";
 import { quizSets } from "@/content/quizzes";
 import { topics } from "@/content/topics";
+import { scenarios } from "@/content/find-and-treat";
 import { useHydrated, useProgress } from "@/lib/progress";
 import { Button, ButtonLink, Card } from "@/components/ui";
 import { DailyTipsCard } from "./daily-tips-card";
@@ -33,8 +34,17 @@ export function Dashboard() {
   const checksDone = topics.filter((t) => progress.topicChecks[t.id]);
   const labsDone = labs.filter((l) => progress.labsVisited[l.id]);
   const quizzesTaken = quizList.filter((q) => progress.quizzes[q.id]);
-  const total = topics.length + labs.length + quizList.length;
-  const pct = Math.round(((checksDone.length + labsDone.length + quizzesTaken.length) / total) * 100);
+  const scenariosDone = scenarios.filter((x) => progress.scenariosExplored[x.id]);
+  const total = topics.length + labs.length + quizList.length + scenarios.length;
+  const pct = Math.round(
+    ((checksDone.length + labsDone.length + quizzesTaken.length + scenariosDone.length) / total) * 100,
+  );
+  const scenarioPct = Math.round((scenariosDone.length / scenarios.length) * 100);
+  const nextScenario =
+    (progress.lastScenario && scenarios.find((x) => x.id === progress.lastScenario)) ||
+    scenarios.find((x) => !progress.scenariosExplored[x.id]) ||
+    scenarios[0];
+  const resumeLabel = progress.lastScenario ? "Continue where you left off" : "Start exploring";
 
   const recommended = [
     ...topics
@@ -46,15 +56,19 @@ export function Dashboard() {
     ...quizList
       .filter((q) => !progress.quizzes[q.id])
       .map((q) => ({ href: q.href, title: q.title, text: q.description })),
+    ...scenarios
+      .filter((x) => !progress.scenariosExplored[x.id])
+      .map((x) => ({ href: `/find-and-treat?condition=${x.id}`, title: x.short, text: "Find & Treat scenario" })),
   ].slice(0, 3);
 
   return (
     <div className="space-y-10">
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: ListChecks, label: "Topic checks passed", value: `${checksDone.length} / ${topics.length}` },
           { icon: FlaskConical, label: "Labs explored", value: `${labsDone.length} / ${labs.length}` },
           { icon: Trophy, label: "Quizzes taken", value: `${quizzesTaken.length} / ${quizList.length}` },
+          { icon: Route, label: "Scenarios explored", value: `${scenariosDone.length} / ${scenarios.length}` },
         ].map(({ icon: Icon, label, value }) => (
           <Card key={label}>
             <Icon aria-hidden className="size-6 text-cyan-ink" />
@@ -77,7 +91,7 @@ export function Dashboard() {
           aria-valuemax={100}
           aria-valuenow={pct}
         >
-          <div className="h-full rounded-full bg-gradient-to-r from-cyan to-heart" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div>
@@ -115,6 +129,48 @@ export function Dashboard() {
             </ul>
           </div>
         </div>
+      </Card>
+
+      <Card>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-display text-2xl font-bold">Find &amp; Treat scenarios</h2>
+          <span className="font-display text-2xl font-bold">
+            {scenariosDone.length} / {scenarios.length}
+          </span>
+        </div>
+        <div
+          className="mt-3 h-2 overflow-hidden rounded-full bg-bg-sunken"
+          role="progressbar"
+          aria-label="Find and Treat scenarios explored"
+          aria-valuemin={0}
+          aria-valuemax={scenarios.length}
+          aria-valuenow={scenariosDone.length}
+        >
+          <div className="h-full rounded-full bg-brand transition-all duration-200" style={{ width: `${scenarioPct}%` }} />
+        </div>
+        {scenariosDone.length === scenarios.length ? (
+          <p className="mt-4 rounded-xl bg-brand/5 p-3 font-semibold" role="status">
+            You&apos;ve explored all six scenarios. Share what you learned with your family, and bring your questions
+            to your next check-up.
+          </p>
+        ) : null}
+        <ul className="mt-4 grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          {scenarios.map((x) => (
+            <li key={x.id}>
+              <Link href={`/find-and-treat?condition=${x.id}`} className="inline-flex min-h-6 items-center gap-2 hover:underline">
+                {progress.scenariosExplored[x.id] ? (
+                  <CheckCircle2 aria-label="Explored" className="size-4 text-emerald-600" />
+                ) : (
+                  <Circle aria-label="Not yet" className="size-4 text-fg-muted" />
+                )}
+                {x.short}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ButtonLink href={`/find-and-treat?condition=${nextScenario.id}`} variant="secondary" className="mt-5">
+          {resumeLabel} <ArrowRight aria-hidden className="size-4" />
+        </ButtonLink>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">

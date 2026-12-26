@@ -23,13 +23,25 @@ export const findTreatMeta: ContentMeta = {
   review: PENDING_REVIEW("2026-12-26"),
 };
 
-export type Findability = "ecg" | "imaging" | "blood" | "symptoms";
+export type ScenarioIcon = "muscle" | "rhythm" | "pathway" | "artery" | "inflamed" | "cholesterol";
+
+/** A reviewed quiz question reused from quizzes.ts, shown with three of its options. */
+export interface ScenarioQuiz {
+  questionId: string;
+  /** Indexes into the question's options; must include the correct answer. */
+  options: [number, number, number];
+}
 
 export interface Scenario {
   id: string;
   condition: string;
-  /** Short label for the picker. */
+  /** Plain-language name for the picker. */
   short: string;
+  icon: ScenarioIcon;
+  /** "Recognize the concern": restates the red flag in the story and links to the matching warning sign. */
+  concern: { text: string; href: string; label: string };
+  /** Optional "What would you do?" question (reviewed content only). */
+  quiz?: ScenarioQuiz;
   story: { name: string; text: string };
   /** One line on what the condition is. */
   what: string;
@@ -48,6 +60,13 @@ export interface Scenario {
 export const scenarios: Scenario[] = [
   {
     id: "hcm",
+    icon: "muscle",
+    concern: {
+      text: "A close relative died suddenly at a young age. Jordan feels fine, but family history like this is worth telling the doctor about.",
+      href: "/warning-signs#family-history",
+      label: "Family history of sudden death",
+    },
+    quiz: { questionId: "wy4", options: [0, 1, 3] },
     condition: "Hypertrophic cardiomyopathy (HCM)",
     short: "Thick heart muscle (HCM)",
     story: {
@@ -81,6 +100,12 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "long-qt",
+    icon: "rhythm",
+    concern: {
+      text: "Aisha fainted more than once: after jumping into cold water and when an alarm startled her. Fainting without a clear reason is not something to shrug off.",
+      href: "/warning-signs#fainting",
+      label: "Unexplained fainting",
+    },
     condition: "Long QT syndrome",
     short: "Electrical problem (Long QT)",
     story: {
@@ -113,6 +138,13 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "wpw",
+    icon: "pathway",
+    concern: {
+      text: "Diego's heart suddenly races during sprints, then settles down on its own. Because it goes away, Diego never tells anyone.",
+      href: "/warning-signs#palpitations",
+      label: "Palpitations with concerning symptoms",
+    },
+    quiz: { questionId: "wy3", options: [0, 1, 3] },
     condition: "Wolff-Parkinson-White (WPW) syndrome",
     short: "Extra electrical pathway (WPW)",
     story: {
@@ -140,7 +172,14 @@ export const scenarios: Scenario[] = [
     sources: ["aha-wpw", "nhlbi-arrhythmia-treatment", "aha-acc-sports-2025"],
   },
   {
-    id: "coronary",
+    id: "coronary-anomaly",
+    icon: "artery",
+    concern: {
+      text: "Sam has chest pain and nearly passes out near the end of a hard race, even though a recent ECG was normal.",
+      href: "/warning-signs#chest-pain",
+      label: "Chest pain during exercise",
+    },
+    quiz: { questionId: "kc9", options: [0, 1, 2] },
     condition: "Coronary artery anomaly",
     short: "Misplaced artery (from birth)",
     story: {
@@ -171,6 +210,13 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "myocarditis",
+    icon: "inflamed",
+    concern: {
+      text: "Right after being sick, Riley notices new shortness of breath, chest pain, and a fluttering heartbeat, and wants to play through it.",
+      href: "/warning-signs#breathless",
+      label: "Unusual shortness of breath",
+    },
+    quiz: { questionId: "wy5", options: [0, 1, 2] },
     condition: "Myocarditis",
     short: "Inflamed heart (after a virus)",
     story: {
@@ -202,6 +248,12 @@ export const scenarios: Scenario[] = [
   },
   {
     id: "fh",
+    icon: "cholesterol",
+    concern: {
+      text: "Early heart attacks and high cholesterol run in Priya's family, but Priya feels completely healthy.",
+      href: "/warning-signs#family-history",
+      label: "Family history of heart disease",
+    },
     condition: "Familial hypercholesterolemia (FH)",
     short: "Inherited high cholesterol (FH)",
     story: {
