@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BookOpenCheck, ExternalLink, Eye, HeartHandshake, HeartPulse, ShieldCheck, Stethoscope, Target, Trophy } from "lucide-react";
 import { ButtonLink, Callout, Card, Container, PageHero, Section, SectionHeading } from "@/components/ui";
 import { site } from "@/lib/site";
@@ -75,6 +76,20 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-5">
+            <figure className="overflow-hidden rounded-3xl border border-line bg-bg-elev shadow-sm">
+              <Image
+                src="/images/vivaan-loganathan.jpg"
+                alt="Vivaan Loganathan in a white number 7 soccer uniform, dribbling the ball on the field"
+                width={575}
+                height={720}
+                unoptimized
+                className="aspect-[4/5] h-auto w-full object-cover"
+              />
+              <figcaption className="px-5 py-4">
+                <p className="font-display text-lg font-bold text-fg">Vivaan Loganathan</p>
+                <p className="text-sm text-fg-muted">Founder, YoungHeartz · Co-founder, Vazcular · SRVHS Class of 2029</p>
+              </figcaption>
+            </figure>
             <Card>
               <HeartPulse aria-hidden className="size-7 text-brand-ink" />
               <h3 className="mt-3 font-display text-xl font-bold">Co-founder, Vazcular</h3>
