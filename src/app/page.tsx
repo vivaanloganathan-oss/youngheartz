@@ -31,7 +31,7 @@ import { HeartDiagram } from "@/components/heart/heart-diagram";
 import { warningSigns } from "@/content/warning-signs";
 import { facts } from "@/content/labs";
 import { getReference } from "@/content/references";
-import { homeRisk, homeRiskSources } from "@/content/screening";
+import { homeRisk } from "@/content/screening";
 import { BarChart } from "@/components/stats/bar-chart";
 
 const journey = [
@@ -123,21 +123,14 @@ export default function Home() {
                 { stat: "~43", text: "young U.S. competitive athletes die of sudden cardiac causes every year. That's a minimum: no official count exists.", source: "peterson-2021" },
                 { stat: "1 in 2", text: "cardiac arrests in young athletes is fatal (173 of 331 confirmed cases).", source: "peterson-2021" },
                 { stat: "80%", text: "of young people in the UK who died suddenly from an undiagnosed heart condition had no warning signs.", source: "cry-uk" },
-              ].map((f) => {
-                const ref = getReference(f.source);
-                return (
-                  <li key={f.stat}>
-                    <Card className="flex h-full flex-col">
-                      <p className="font-display text-6xl font-extrabold leading-none text-red-ink">{f.stat}</p>
-                      <p className="mt-3 flex-1 text-fg-muted">{f.text}</p>
-                      <a href={ref.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-6 items-center text-xs text-fg-muted underline underline-offset-2 hover:text-fg">
-                        Source: {ref.organization}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </Card>
-                  </li>
-                );
-              })}
+              ].map((f) => (
+                <li key={f.stat}>
+                  <Card className="flex h-full flex-col">
+                    <p className="font-display text-6xl font-extrabold leading-none text-red-ink">{f.stat}</p>
+                    <p className="mt-3 flex-1 text-fg-muted">{f.text}</p>
+                  </Card>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -152,7 +145,6 @@ export default function Home() {
                 tone="heart"
                 highlight={0}
               />
-              <SourceList ids={homeRiskSources} />
             </div>
             <div className="space-y-3">
               <h3 className="font-display text-2xl font-bold uppercase">…and why</h3>
@@ -170,7 +162,6 @@ export default function Home() {
                     </p>
                   </div>
                 ))}
-                <SourceList ids={["peterson-2021", "harmon-2016"]} />
               </Card>
             </div>
           </div>
@@ -207,7 +198,12 @@ export default function Home() {
                 Know the warning signs
               </ButtonLink>
             </div>
-            <SourceList ids={["corrado-2006", "drezner-2013"]} className="mt-6" />
+            <p className="mt-6 text-xs text-fg-muted">
+              Numbers from peer-reviewed studies.{" "}
+              <Link href="/by-the-numbers" className="underline underline-offset-2 hover:text-fg">
+                See sources
+              </Link>
+            </p>
           </div>
         </Container>
       </Section>
