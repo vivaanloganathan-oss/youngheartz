@@ -307,3 +307,32 @@ export const universalSteps: { title: string; text: string }[] = [
     text: "Learn CPR, know where the AED is, and make sure every team has a rehearsed emergency action plan.",
   },
 ];
+
+/* ---------- "Which test finds it?" comparison ---------- */
+
+export type TestUse = "key" | "sometimes" | "can-miss";
+
+export const testColumns = [
+  { id: "family", label: "Family history" },
+  { id: "ecg", label: "ECG" },
+  { id: "echo", label: "Echocardiogram" },
+  { id: "imaging", label: "Heart MRI or CT" },
+  { id: "blood", label: "Blood test" },
+  { id: "genetic", label: "Genetic test" },
+  { id: "monitor", label: "Heart monitor or exercise test" },
+] as const;
+
+export type TestId = (typeof testColumns)[number]["id"];
+
+/**
+ * Built only from each scenario's `discoverable.tests` list above ("in some cases" → sometimes;
+ * "often missed by an ECG" → can-miss). Pending clinical review together with that content.
+ */
+export const testMatrix: Record<string, Partial<Record<TestId, TestUse>>> = {
+  hcm: { family: "key", ecg: "key", echo: "key", imaging: "sometimes", genetic: "sometimes" },
+  "long-qt": { ecg: "key", genetic: "key", monitor: "sometimes" },
+  wpw: { ecg: "key", monitor: "key" },
+  "coronary-anomaly": { ecg: "can-miss", echo: "key", imaging: "key", monitor: "sometimes" },
+  myocarditis: { ecg: "key", blood: "key", echo: "key", imaging: "key" },
+  fh: { family: "key", blood: "key", genetic: "key" },
+};

@@ -30,6 +30,7 @@ import { SourceList, cx } from "@/components/ui";
 import { useProgress } from "@/lib/progress";
 import { haptic } from "@/lib/native";
 import { WhatWouldYouDo } from "./what-would-you-do";
+import { ConditionDiagram } from "./condition-diagram";
 
 const icons: Record<ScenarioIcon, LucideIcon> = {
   muscle: HeartPulse,
@@ -301,6 +302,9 @@ export function ScenarioExplorer({ scenarios }: { scenarios: Scenario[] }) {
             <JourneyStep n={3} icon={Microscope} title="How doctors investigate">
               <p className="text-base font-semibold">{s.discoverable.verdict}</p>
               <BulletList items={s.discoverable.tests} />
+              <a href="#tests" className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-brand-ink underline underline-offset-2">
+                Compare tests across all six conditions <ArrowRight aria-hidden className="size-4" />
+              </a>
               {s.discoverable.note && (
                 <p className="mt-3 flex gap-2 rounded-xl border border-line bg-bg-sunken p-3 text-base text-fg-muted">
                   <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-brand-ink" />
@@ -311,6 +315,9 @@ export function ScenarioExplorer({ scenarios }: { scenarios: Scenario[] }) {
 
             <JourneyStep n={4} icon={HeartPulse} title="Understanding the condition">
               <p className="text-base text-fg-muted">{s.what}</p>
+              <div className="mt-4">
+                <ConditionDiagram icon={s.icon} />
+              </div>
             </JourneyStep>
 
             <JourneyStep n={5} icon={Stethoscope} title="Treatment and management">

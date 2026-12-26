@@ -21,6 +21,8 @@
   /* Chart marks, validated with the dataviz palette checker against --bg-elev. */
   --chart-heart: #f04452;
   --chart-cyan: #0a8fad;
+  /* "What's different" highlight in condition diagrams (not emergency red). */
+  --diagram-accent: #b45309;
   color-scheme: light;
 }
 
@@ -39,6 +41,7 @@
   --chart-grid: rgb(255 255 255 / 0.12);
   --chart-heart: #f04452;
   --chart-cyan: #0e9cbd;
+  --diagram-accent: #fbbf24;
   color-scheme: dark;
 }
 

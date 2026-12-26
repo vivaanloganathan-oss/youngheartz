@@ -11,6 +11,7 @@ import {
   SourceList,
 } from "@/components/ui";
 import { ScenarioExplorer } from "@/components/heart/scenario-explorer";
+import { TestMatrix } from "@/components/heart/test-matrix";
 import { findTreatMeta, scenarios, universalSteps } from "@/content/find-and-treat";
 
 export const metadata: Metadata = {
@@ -132,8 +133,23 @@ export default function FindAndTreatPage() {
         </Container>
       </Section>
 
+      {/* WHICH TEST FINDS IT */}
+      <Section id="tests" aria-labelledby="tests-heading" className={`py-10 sm:py-14 ${anchorOffset}`}>
+        <Container>
+          <SectionHeading
+            id="tests-heading"
+            eyebrow="At a glance"
+            title="Which test finds it?"
+            intro="No single test finds every condition. An ECG catches many electrical problems, an echocardiogram shows the heart's structure, and a blood test finds inherited high cholesterol."
+          />
+          <div className="mt-8">
+            <TestMatrix />
+          </div>
+        </Container>
+      </Section>
+
       {/* NEXT STEPS */}
-      <Section id="plan" tabIndex={-1} aria-labelledby="plan-heading" className={`py-10 outline-none sm:py-14 ${anchorOffset}`}>
+      <Section id="plan" tone="elevated" tabIndex={-1} aria-labelledby="plan-heading" className={`py-10 outline-none sm:py-14 ${anchorOffset}`}>
         <Container>
           <SectionHeading
             id="plan-heading"
