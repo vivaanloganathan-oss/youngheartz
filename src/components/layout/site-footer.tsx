@@ -41,13 +41,6 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:justify-between">
-          <p>
-            Educational content last updated {site.contentUpdated}. All medical content is pending qualified clinical
-            review.
-          </p>
-          <p>No ads. No trackers. Progress stays in your browser.</p>
-        </div>
       </div>
     </footer>
   );
