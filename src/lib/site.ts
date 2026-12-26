@@ -26,6 +26,7 @@ export const mainNav = [
 export const footerNav = [
   { href: "/quiz", label: "Knowledge Challenge" },
   { href: "/dashboard", label: "My Dashboard" },
+  { href: "/by-the-numbers", label: "By the Numbers" },
   { href: "/stories", label: "Athlete Stories" },
   { href: "/references", label: "References" },
   { href: "/contact", label: "Contact & Support" },

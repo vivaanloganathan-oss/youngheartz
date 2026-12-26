@@ -19,6 +19,7 @@ const pages: SearchEntry[] = [
   { title: "Athlete Health", summary: "Heart rate, recovery, endurance, hydration, sleep, and nutrition.", href: "/athlete-health", section: "Page" },
   { title: "Warning Signs", summary: "Symptoms athletes should never ignore and emergency response.", href: "/warning-signs", section: "Page", keywords: "symptoms emergency" },
   { title: "Congenital Heart Conditions in Athletes", summary: "Heart defects present from birth, staying active with your care team, and checklists.", href: "/congenital-heart-conditions", section: "Page", keywords: "congenital chd asd vsd tetralogy fallot coarctation repaired surgery born" },
+  { title: "By the Numbers: Heart Screening", summary: "Statistics on sudden cardiac arrest in young athletes, ECG screening evidence, and the YoungHeartz position.", href: "/by-the-numbers", section: "Page", keywords: "statistics stats ecg screening italy sudden cardiac death numbers research" },
   { title: "Emergency Response Awareness", summary: "Recognize cardiac arrest, call 911, start CPR, use an AED.", href: "/warning-signs#emergency", section: "Warning Signs", keywords: "cpr aed 911 collapse" },
   { title: "Cardiac Arrest vs. Heart Attack", summary: "How an electrical problem differs from a circulation problem.", href: "/warning-signs#arrest-vs-attack", section: "Warning Signs" },
   { title: "Heartbeat Simulator", summary: "See illustrative heart rates from rest to intense exercise.", href: "/heart-lab#heartbeat", section: "Heart Lab", keywords: "bpm ecg" },

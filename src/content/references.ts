@@ -267,6 +267,29 @@ export const references: Reference[] = [
     url: "https://www.dietaryguidelines.gov/",
     verifiedOn: VERIFIED,
   },
+
+  // Screening statistics ("By the Numbers"). PubMed records confirmed through NCBI E-utilities.
+  ...[
+    { id: "peterson-2021", pmid: "33184114", organization: "British Journal of Sports Medicine (Peterson et al., 2021)", title: "Aetiology and incidence of sudden cardiac arrest and death in young competitive athletes in the USA: a 4-year prospective study" },
+    { id: "petek-2024", pmid: "37955565", organization: "Circulation (Petek et al., 2024)", title: "Sudden Cardiac Death in National Collegiate Athletic Association Athletes: A 20-Year Study" },
+    { id: "harmon-2015", pmid: "25977310", organization: "Circulation (Harmon et al., 2015)", title: "Incidence, Cause, and Comparative Frequency of Sudden Cardiac Death in NCAA Athletes: A Decade in Review" },
+    { id: "harmon-2016", pmid: "27692971", organization: "Mayo Clinic Proceedings (Harmon et al., 2016)", title: "Incidence and Etiology of Sudden Cardiac Arrest and Death in High School Athletes in the United States" },
+    { id: "maron-2009", pmid: "19221222", organization: "Circulation (Maron et al., 2009)", title: "Sudden deaths in young competitive athletes: analysis of 1866 deaths in the United States, 1980-2006" },
+    { id: "corrado-1998", pmid: "9691102", organization: "New England Journal of Medicine (Corrado et al., 1998)", title: "Screening for hypertrophic cardiomyopathy in young athletes" },
+    { id: "corrado-2006", pmid: "17018804", organization: "JAMA (Corrado et al., 2006)", title: "Trends in sudden cardiovascular death in young competitive athletes after implementation of a preparticipation screening program" },
+    { id: "malhotra-2018", pmid: "30089062", organization: "New England Journal of Medicine (Malhotra et al., 2018)", title: "Outcomes of Cardiac Screening in Adolescent Soccer Players" },
+    { id: "bagnall-2016", pmid: "27332903", organization: "New England Journal of Medicine (Bagnall et al., 2016)", title: "A Prospective Study of Sudden Cardiac Death among Children and Young Adults" },
+    { id: "drezner-2013", pmid: "24124037", organization: "British Journal of Sports Medicine (Drezner et al., 2013)", title: "Outcomes from sudden cardiac arrest in US high schools: a 2-year prospective study from the National Registry for AED Use in Sports" },
+    { id: "drezner-2017", pmid: "28258178", organization: "British Journal of Sports Medicine (Drezner et al., 2017)", title: "International criteria for electrocardiographic interpretation in athletes: Consensus statement" },
+    { id: "aha-ecg-2014", pmid: "25223981", organization: "American Heart Association / American College of Cardiology (Maron et al., 2014)", title: "Assessment of the 12-lead ECG as a screening test for detection of cardiovascular disease in healthy general populations of young people (12-25 years of age)" },
+  ].map(({ pmid, ...r }) => ({ ...r, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, verifiedOn: "2026-12-26" })),
+  {
+    id: "cry-uk",
+    organization: "Cardiac Risk in the Young (CRY), UK charity",
+    title: "Statistics on young sudden cardiac death in the UK",
+    url: "https://www.c-r-y.org.uk/",
+    verifiedOn: "2026-12-26",
+  },
 ];
 
 const byId = new Map(references.map((r) => [r.id, r]));

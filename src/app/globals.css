@@ -17,6 +17,9 @@
   --oxy-rich: #e0303f;
   --oxy-poor: #2f6fd6;
   --chart-grid: #d6dfeb;
+  /* Chart marks, validated with the dataviz palette checker against --bg-elev. */
+  --chart-heart: #f04452;
+  --chart-cyan: #0a8fad;
   color-scheme: light;
 }
 
@@ -32,6 +35,8 @@
   --oxy-rich: #f04452;
   --oxy-poor: #5b8cff;
   --chart-grid: rgb(255 255 255 / 0.12);
+  --chart-heart: #f04452;
+  --chart-cyan: #0e9cbd;
   color-scheme: dark;
 }
 

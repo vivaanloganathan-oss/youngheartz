@@ -9,6 +9,7 @@ const routes = [
   "/explore-your-heart",
   "/athlete-health",
   "/warning-signs",
+  "/by-the-numbers",
   "/congenital-heart-conditions",
   "/heart-lab",
   "/quiz",
