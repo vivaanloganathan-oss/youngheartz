@@ -10,6 +10,7 @@ const routes = [
   "/athlete-health",
   "/warning-signs",
   "/by-the-numbers",
+  "/find-and-treat",
   "/congenital-heart-conditions",
   "/heart-lab",
   "/quiz",

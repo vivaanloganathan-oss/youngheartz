@@ -184,6 +184,9 @@ export default function Home() {
               <ButtonLink href="/by-the-numbers">
                 See all the numbers <ArrowRight aria-hidden className="size-4" />
               </ButtonLink>
+              <ButtonLink href="/find-and-treat" variant="secondary">
+                Can it be found and treated?
+              </ButtonLink>
               <ButtonLink href="/resources" variant="secondary">
                 Parent & coach checklists
               </ButtonLink>

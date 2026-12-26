@@ -192,6 +192,9 @@ export default function ByTheNumbersPage() {
               </ul>
               <div className="mt-5 flex flex-wrap gap-3">
                 <ButtonLink href="/warning-signs#emergency">Practice CPR pace</ButtonLink>
+                <ButtonLink href="/find-and-treat" variant="secondary">
+                  How conditions are found and treated
+                </ButtonLink>
                 <ButtonLink href="/resources#coaches" variant="secondary">
                   Coach checklist
                 </ButtonLink>

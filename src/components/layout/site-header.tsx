@@ -111,7 +111,7 @@ export function SiteHeader() {
           className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line xl:hidden"
         >
           <ul className="mx-auto grid max-w-7xl gap-1 px-4 py-4 sm:grid-cols-2 sm:px-6">
-            {[...mainNav, { href: "/by-the-numbers", label: "By the Numbers" }, { href: "/quiz", label: "Knowledge Challenge" }, { href: "/dashboard", label: "My Dashboard" }].map(
+            {[...mainNav, { href: "/by-the-numbers", label: "By the Numbers" }, { href: "/find-and-treat", label: "Find It. Treat It." }, { href: "/quiz", label: "Knowledge Challenge" }, { href: "/dashboard", label: "My Dashboard" }].map(
               (item) => (
                 <li key={item.href}>
                   <Link
