@@ -14,8 +14,8 @@ export function NativeInit() {
     if (!Capacitor.isNativePlatform()) return;
     document.documentElement.classList.add("native-app");
     import("@capacitor/status-bar").then(({ StatusBar, Style }) => {
-      // Light status-bar text over the red emergency banner / navy header.
-      StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
+      // Dark status-bar text over the white header (safe-area padding uses the header background).
+      StatusBar.setStyle({ style: Style.Light }).catch(() => {});
     });
 
     const handles: Promise<PluginListenerHandle>[] = [];

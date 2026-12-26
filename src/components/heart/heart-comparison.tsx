@@ -36,7 +36,7 @@ export function HeartComparison() {
       <div className="grid grid-cols-2 gap-2 sm:gap-4">
         <figure className="rounded-2xl border border-emerald-500/50 bg-bg-elev p-2 sm:rounded-3xl sm:p-4">
           <figcaption className="mb-2 flex flex-wrap items-center justify-between gap-1">
-            <span className="font-display text-base font-extrabold uppercase sm:text-2xl">Typical heart</span>
+            <span className="font-display text-base font-bold sm:text-2xl">Typical heart</span>
             <span className="hidden rounded-full sm:inline bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
               Reference
             </span>
@@ -45,7 +45,7 @@ export function HeartComparison() {
         </figure>
         <figure className="rounded-2xl border border-cyan/60 bg-bg-elev p-2 sm:rounded-3xl sm:p-4" aria-live="polite">
           <figcaption className="mb-2 flex flex-wrap items-center justify-between gap-1">
-            <span className="font-display text-base font-extrabold uppercase leading-tight sm:text-2xl">{defect.name}</span>
+            <span className="font-display text-base font-bold leading-tight sm:text-2xl">{defect.name}</span>
             <span className="hidden shrink-0 rounded-full sm:inline bg-cyan/15 px-2.5 py-0.5 text-xs font-semibold text-cyan-ink">Congenital</span>
           </figcaption>
           <DefectDiagram id={id} flow paused={paused} />

@@ -33,7 +33,7 @@ export default function ReferencesPage() {
           <div className="mt-10 space-y-10">
             {Object.entries(byOrg).map(([org, refs]) => (
               <section key={org} aria-labelledby={`org-${refs[0].id}`}>
-                <h2 id={`org-${refs[0].id}`} className="font-display text-2xl font-bold uppercase">
+                <h2 id={`org-${refs[0].id}`} className="font-display text-2xl font-bold">
                   {org}
                 </h2>
                 <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-bg-elev">

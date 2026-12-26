@@ -49,7 +49,7 @@ export function SportsExplorer() {
 
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <article aria-live="polite" className="rounded-3xl border border-line bg-bg-elev p-6">
-          <h3 className="font-display text-4xl font-extrabold uppercase">{sport.name}</h3>
+          <h3 className="font-display text-4xl font-bold">{sport.name}</h3>
           <dl className="mt-4 space-y-4">
             <div>
               <dt className="font-bold">Movement pattern</dt>

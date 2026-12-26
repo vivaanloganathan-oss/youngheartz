@@ -41,7 +41,7 @@ export default function ContactPage() {
 
           <Card className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <Mail aria-hidden className="size-8 text-red-ink" />
+              <Mail aria-hidden className="size-8 text-brand-ink" />
               <div>
                 <p className="text-sm text-fg-muted">Email</p>
                 <a href={`mailto:${site.contactEmail}`} className="break-all text-xl font-bold underline underline-offset-4">
@@ -58,7 +58,7 @@ export default function ContactPage() {
           </Card>
 
           <div>
-            <h2 className="font-display text-3xl font-extrabold uppercase">What you can contact us about</h2>
+            <h2 className="font-display text-3xl font-bold">What you can contact us about</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {topics.map(({ icon: Icon, title, text }) => (
                 <li key={title}>

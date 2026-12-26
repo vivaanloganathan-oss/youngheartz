@@ -103,7 +103,7 @@ export function BloodFlowExplorer() {
 
         <div aria-live="polite" className="rounded-3xl border border-line bg-bg-elev p-6">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-display text-3xl font-extrabold uppercase">{selectedInfo?.name ?? current.title}</h3>
+            <h3 className="font-display text-3xl font-bold">{selectedInfo?.name ?? current.title}</h3>
             {(selectedInfo?.oxygen ?? current.oxygen) === "rich" && <Pill tone="red">Oxygen-rich</Pill>}
             {(selectedInfo?.oxygen ?? current.oxygen) === "poor" && <Pill tone="cyan">Oxygen-poor</Pill>}
             {selectedInfo?.oxygen === "both" && <Pill>Both sides</Pill>}

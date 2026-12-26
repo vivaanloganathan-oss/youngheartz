@@ -32,7 +32,7 @@ export function BarChart({ title, unit, data, tone = "heart", suffix = "", highl
     <figure className="rounded-3xl border border-line bg-bg-elev p-6">
       <div className="flex items-start justify-between gap-3">
         <figcaption>
-          <p id={`${id}-t`} className="font-display text-xl font-bold uppercase">
+          <p id={`${id}-t`} className="font-display text-xl font-bold">
             {title}
           </p>
           <p className="text-sm text-fg-muted">{unit}</p>
@@ -123,7 +123,7 @@ export function BarChart({ title, unit, data, tone = "heart", suffix = "", highl
 export function StatTile({ stat, text, sourceLabel, sourceUrl }: { stat: string; text: string; sourceLabel: string; sourceUrl: string }) {
   return (
     <div className={cx("flex h-full flex-col rounded-2xl border border-line bg-bg-elev p-6 shadow-sm shadow-black/5")}>
-      <p className="font-display text-5xl font-extrabold leading-none">{stat}</p>
+      <p className="font-display text-5xl font-bold leading-none">{stat}</p>
       <p className="mt-3 flex-1 text-fg-muted">{text}</p>
       <a
         href={sourceUrl}

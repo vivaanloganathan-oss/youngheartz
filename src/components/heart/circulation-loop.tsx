@@ -114,7 +114,7 @@ export function CirculationLoop() {
           ))}
         </ol>
         <div aria-live="polite" className="mt-5 min-h-28 rounded-2xl border border-line bg-bg-elev p-5">
-          <p className="font-display text-2xl font-bold uppercase">
+          <p className="font-display text-2xl font-bold">
             Stage {active + 1}: {stage.label}
           </p>
           <p className="mt-2 text-fg-muted">{stage.text}</p>

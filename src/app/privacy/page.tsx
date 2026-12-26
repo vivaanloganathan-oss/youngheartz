@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         <Container className="max-w-3xl space-y-10">
           {sections.map((s) => (
             <section key={s.title}>
-              <h2 className="font-display text-3xl font-extrabold uppercase">{s.title}</h2>
+              <h2 className="font-display text-3xl font-bold">{s.title}</h2>
               <div className="mt-3 space-y-3 text-lg text-fg-muted">
                 {s.body.map((p) => (
                   <p key={p}>{p}</p>

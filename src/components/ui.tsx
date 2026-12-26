@@ -64,7 +64,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <Tag
         id={id}
-        className="mt-2 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-balance sm:text-5xl"
+        className="mt-2 font-display text-3xl font-bold leading-tight tracking-tight text-balance sm:text-4xl"
       >
         {title}
       </Tag>
@@ -77,8 +77,8 @@ const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 const buttonVariants = {
-  primary: "bg-heart text-navy hover:bg-[#ff5b68]",
-  secondary: "border border-line bg-bg-elev text-fg hover:border-cyan",
+  primary: "bg-brand text-white hover:bg-[#163d6c]",
+  secondary: "border border-line bg-bg-elev text-fg hover:border-brand",
   cyan: "bg-cyan text-navy hover:bg-[#4fd6f0]",
   ghost: "text-fg hover:bg-bg-sunken",
   onDark: "border border-white/25 text-white hover:border-cyan hover:bg-white/5",
@@ -235,15 +235,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <div data-theme="dark" className="relative overflow-hidden bg-navy text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40">
-        <div className="absolute -right-32 -top-32 size-96 rounded-full bg-heart/25 blur-3xl" />
-        <div className="absolute -bottom-40 left-10 size-96 rounded-full bg-cyan/20 blur-3xl" />
-        <CourtLines className="absolute inset-0 h-full w-full text-white/[0.06]" />
-      </div>
+    <div data-theme="dark" className="relative overflow-hidden bg-gradient-to-br from-navy to-navy-2 text-white">
       <Container className="relative py-16 sm:py-20">
         <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-cyan">{eyebrow}</p>
-        <h1 className="mt-3 max-w-4xl font-display text-5xl font-extrabold uppercase leading-[0.9] tracking-tight text-balance sm:text-6xl lg:text-7xl">
+        <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl">
           {title}
         </h1>
         <div className="mt-5 max-w-2xl text-lg text-white/80 text-pretty">{intro}</div>

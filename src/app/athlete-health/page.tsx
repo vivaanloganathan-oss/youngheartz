@@ -19,7 +19,7 @@ export default function AthleteHealthPage() {
         eyebrow="Athlete health"
         title={
           <>
-            Train your <span className="text-heart">heart</span> like you train your game
+            Train your <span className="text-cyan">heart</span> like you train your game
           </>
         }
         intro="Ten topics, each with a simple explanation, a real sports example, the deeper science, an interactive illustration, and a quick knowledge check."
@@ -36,7 +36,7 @@ export default function AthleteHealthPage() {
                     href={`#${t.id}`}
                     className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-fg-muted hover:bg-bg-sunken hover:text-fg"
                   >
-                    <span className="font-display font-extrabold text-cyan-ink">{t.letter}</span>
+                    <span className="font-display font-bold text-cyan-ink">{t.letter}</span>
                     {t.title}
                   </a>
                 </li>
@@ -60,12 +60,12 @@ export default function AthleteHealthPage() {
                 <div className="flex items-start gap-4">
                   <span
                     aria-hidden
-                    className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-navy font-display text-2xl font-extrabold text-heart"
+                    className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-navy font-display text-2xl font-bold text-heart"
                   >
                     {t.letter}
                   </span>
                   <div>
-                    <h2 id={`${t.id}-title`} className="font-display text-3xl font-extrabold uppercase leading-none sm:text-4xl">
+                    <h2 id={`${t.id}-title`} className="font-display text-3xl font-bold leading-none sm:text-4xl">
                       <span className="sr-only">{t.letter}. </span>
                       {t.title}
                     </h2>
@@ -76,7 +76,7 @@ export default function AthleteHealthPage() {
                 <div className="mt-6 grid gap-6 lg:grid-cols-2">
                   <div className="space-y-5">
                     <div className="flex gap-3">
-                      <Dumbbell aria-hidden className="mt-1 size-5 shrink-0 text-red-ink" />
+                      <Dumbbell aria-hidden className="mt-1 size-5 shrink-0 text-brand-ink" />
                       <div>
                         <h3 className="font-bold">Athletic example</h3>
                         <p className="text-fg-muted">{t.example}</p>

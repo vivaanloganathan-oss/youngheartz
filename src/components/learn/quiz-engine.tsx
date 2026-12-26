@@ -71,7 +71,7 @@ export function QuizEngine({ questions, onFinish, passMark, finishLabel = "See r
     ];
     return (
       <div className="rounded-3xl border border-line bg-bg-elev p-6 sm:p-8">
-        <h3 ref={headingRef} tabIndex={-1} className="flex items-center gap-3 font-display text-4xl font-extrabold uppercase outline-none">
+        <h3 ref={headingRef} tabIndex={-1} className="flex items-center gap-3 font-display text-4xl font-bold outline-none">
           <Trophy aria-hidden className={cx("size-9", passed ? "text-amber-500" : "text-fg-muted")} />
           You scored {score} / {questions.length}
         </h3>

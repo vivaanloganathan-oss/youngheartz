@@ -102,7 +102,7 @@ export function HeartTests() {
           <li key={t.id} className="flex flex-col rounded-3xl border border-line bg-bg-elev p-5">
             <div className="rounded-2xl bg-bg-sunken p-3">{t.art}</div>
             <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-cyan-ink">Shows: {t.shows}</p>
-            <h3 className="mt-1 font-display text-2xl font-extrabold uppercase">{t.name}</h3>
+            <h3 className="mt-1 font-display text-2xl font-bold">{t.name}</h3>
             <p className="mt-2 text-sm text-fg-muted">{t.text}</p>
           </li>
         ))}

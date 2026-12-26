@@ -37,7 +37,7 @@ export function ChecklistCard({ checklist }: { checklist: Checklist }) {
 
   return (
     <div id={checklist.id} ref={ref} className="scroll-mt-32 rounded-3xl border border-line bg-bg-elev p-6">
-      <h3 className="font-display text-2xl font-bold uppercase">{checklist.title}</h3>
+      <h3 className="font-display text-2xl font-bold">{checklist.title}</h3>
       <p className="mt-1 text-sm text-fg-muted">{checklist.intro}</p>
       <ul className="mt-4 space-y-2">
         {checklist.items.map((item, i) => (

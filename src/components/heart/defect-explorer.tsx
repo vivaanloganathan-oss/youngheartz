@@ -217,7 +217,7 @@ export function DefectExplorer() {
           ))}
         </div>
         <article aria-live="polite" className="mt-5 rounded-3xl border border-line bg-bg-elev p-6">
-          <h3 className="font-display text-3xl font-extrabold uppercase leading-none">{d.name}</h3>
+          <h3 className="font-display text-3xl font-bold leading-none">{d.name}</h3>
           <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-ink">
             <MapPin aria-hidden className="size-4" /> {d.where}
           </p>

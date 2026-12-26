@@ -14,7 +14,7 @@ export default function QuizPage() {
         eyebrow="Quiz & knowledge challenge"
         title={
           <>
-            Test your <span className="text-heart">heart IQ</span>
+            Test your <span className="text-cyan">heart IQ</span>
           </>
         }
         intro="Multiple-choice, true/false, and scenario questions with instant explanations. Miss one? We'll point you to the right lesson."

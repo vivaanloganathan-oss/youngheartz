@@ -58,7 +58,7 @@ export function Dashboard() {
         ].map(({ icon: Icon, label, value }) => (
           <Card key={label}>
             <Icon aria-hidden className="size-6 text-cyan-ink" />
-            <p className="mt-3 font-display text-4xl font-extrabold">{value}</p>
+            <p className="mt-3 font-display text-4xl font-bold">{value}</p>
             <p className="text-sm text-fg-muted">{label}</p>
           </Card>
         ))}
@@ -66,7 +66,7 @@ export function Dashboard() {
 
       <Card>
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-2xl font-bold uppercase">Learning progress</h2>
+          <h2 className="font-display text-2xl font-bold">Learning progress</h2>
           <span className="font-display text-2xl font-bold">{pct}%</span>
         </div>
         <div
@@ -119,7 +119,7 @@ export function Dashboard() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="font-display text-2xl font-bold uppercase">Recommended next</h2>
+          <h2 className="font-display text-2xl font-bold">Recommended next</h2>
           {recommended.length === 0 ? (
             <p className="mt-3 text-fg-muted">You&apos;ve done it all. Try beating your best quiz scores!</p>
           ) : (
@@ -131,7 +131,7 @@ export function Dashboard() {
                       <p className="font-bold">{r.title}</p>
                       <p className="text-sm text-fg-muted">{r.text}</p>
                     </div>
-                    <ArrowRight aria-hidden className="size-4 text-red-ink transition group-hover:translate-x-1" />
+                    <ArrowRight aria-hidden className="size-4 text-brand-ink transition group-hover:translate-x-1" />
                   </Link>
                 </li>
               ))}
@@ -140,7 +140,7 @@ export function Dashboard() {
         </Card>
 
         <Card>
-          <h2 className="font-display text-2xl font-bold uppercase">Quiz results</h2>
+          <h2 className="font-display text-2xl font-bold">Quiz results</h2>
           <ul className="mt-4 space-y-3">
             {quizList.map((q) => {
               const r = progress.quizzes[q.id];
@@ -167,7 +167,7 @@ export function Dashboard() {
       <DailyTipsCard />
 
       <Card className="border-dashed">
-        <h2 className="font-display text-2xl font-bold uppercase">Your data</h2>
+        <h2 className="font-display text-2xl font-bold">Your data</h2>
         <p className="mt-2 text-fg-muted">
           Progress is stored only in this browser&apos;s local storage. It isn&apos;t sent to any server, and we never ask
           for your name, age, or health information. Clearing your browser data — or the button below — erases it.

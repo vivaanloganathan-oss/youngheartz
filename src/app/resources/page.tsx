@@ -15,7 +15,7 @@ function Guide({ sections }: { sections: GuideSection[] }) {
     <div className="grid gap-4 md:grid-cols-2">
       {sections.map((s) => (
         <article key={s.id} className="rounded-3xl border border-line bg-bg-elev p-6">
-          <h3 className="font-display text-2xl font-bold uppercase">{s.title}</h3>
+          <h3 className="font-display text-2xl font-bold">{s.title}</h3>
           <div className="mt-2 space-y-2 text-fg-muted">
             {s.body.map((p) => (
               <p key={p}>{p}</p>
@@ -58,7 +58,7 @@ export default function ResourcesPage() {
           <div className="mt-10">
             <Guide sections={parentGuide} />
           </div>
-          <h3 className="mt-14 font-display text-3xl font-extrabold uppercase">Printable checklists</h3>
+          <h3 className="mt-14 font-display text-3xl font-bold">Printable checklists</h3>
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             {checklists.filter((c) => c.audience === "parents").map((c) => (
               <ChecklistCard key={c.id} checklist={c} />
@@ -76,7 +76,7 @@ export default function ResourcesPage() {
           <div className="mt-10">
             <Guide sections={coachGuide} />
           </div>
-          <h3 className="mt-14 font-display text-3xl font-extrabold uppercase">Printable checklists</h3>
+          <h3 className="mt-14 font-display text-3xl font-bold">Printable checklists</h3>
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             {checklists.filter((c) => c.audience === "coaches").map((c) => (
               <ChecklistCard key={c.id} checklist={c} />

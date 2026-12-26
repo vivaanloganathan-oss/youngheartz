@@ -67,7 +67,7 @@ export function AnatomyExplorer() {
               className="rounded-3xl border border-line bg-bg-elev p-6"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <h3 className="font-display text-4xl font-extrabold uppercase">{part.name}</h3>
+                <h3 className="font-display text-4xl font-bold">{part.name}</h3>
                 <Pill tone={ox.tone}>{ox.text}</Pill>
               </div>
               <dl className="mt-5 space-y-5">

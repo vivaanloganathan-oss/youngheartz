@@ -69,7 +69,7 @@ export default function ExploreYourHeartPage() {
         eyebrow="Explore your heart"
         title={
           <>
-            Inside the <span className="text-heart">engine</span>
+            Inside the <span className="text-cyan">engine</span>
           </>
         }
         intro="Select each chamber, valve, and vessel to see what it does, why it matters, and how it helps you perform."
@@ -111,7 +111,7 @@ export default function ExploreYourHeartPage() {
           <div className="mt-10 space-y-4">
             {explainers.map((e) => (
               <article key={e.id} id={e.id} className="rounded-2xl border border-line bg-bg-elev p-6">
-                <h3 className="font-display text-2xl font-bold uppercase">{e.title}</h3>
+                <h3 className="font-display text-2xl font-bold">{e.title}</h3>
                 <p className="mt-2 text-fg-muted">{e.basic}</p>
                 <details className="group mt-4">
                   <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-full text-sm font-bold text-cyan-ink [&::-webkit-details-marker]:hidden">

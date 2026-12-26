@@ -16,7 +16,7 @@ export function QuizHub() {
           <section key={set.id} id={set.id} aria-labelledby={`${set.id}-title`} className="scroll-mt-32">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 id={`${set.id}-title`} className="font-display text-5xl font-extrabold uppercase leading-none">
+                <h2 id={`${set.id}-title`} className="font-display text-5xl font-bold leading-none">
                   {set.title}
                 </h2>
                 <p className="mt-2 text-fg-muted">{set.description}</p>

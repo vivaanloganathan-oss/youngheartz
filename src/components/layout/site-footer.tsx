@@ -4,12 +4,12 @@ import { Logo } from "./logo";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-navy pb-[env(safe-area-inset-bottom)] text-white">
+    <footer data-theme="dark" className="mt-auto bg-navy pb-[env(safe-area-inset-bottom)] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-3 font-display text-lg font-bold uppercase tracking-wide text-cyan">{site.tagline}</p>
+            <p className="mt-3 font-display text-lg font-bold tracking-tight text-cyan">{site.tagline}</p>
             <p className="mt-4 max-w-md text-sm text-white/70">{site.disclaimer}</p>
             <p className="mt-3 max-w-md text-sm text-white/70">
               <strong className="text-white">In an emergency, call 911</strong> (or your local emergency number). Do

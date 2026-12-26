@@ -170,7 +170,7 @@ export function HeartbeatSimulator() {
             fill="#F04452"
           />
         </motion.svg>
-        <p className="mt-4 font-display text-7xl font-extrabold leading-none" aria-live="polite">
+        <p className="mt-4 font-display text-7xl font-bold leading-none" aria-live="polite">
           {state.bpm}
           <span className="ml-2 text-2xl text-fg-muted">BPM</span>
         </p>
@@ -182,7 +182,7 @@ export function HeartbeatSimulator() {
             onClick={() => setFeel((f) => !f)}
             className={cx(
               "mt-4 rounded-full border px-4 py-2 text-sm font-bold",
-              feel ? "border-heart bg-heart text-navy" : "border-line text-fg-muted hover:text-fg",
+              feel ? "border-brand bg-brand text-white" : "border-line text-fg-muted hover:text-fg",
             )}
           >
             {feel ? "Stop feeling the beat" : "Feel the beat"}
@@ -204,7 +204,7 @@ export function HeartbeatSimulator() {
               }}
               className={cx(
                 "rounded-full border px-4 py-2 text-sm font-bold",
-                s.id === stateId ? "border-heart bg-heart text-navy" : "border-line text-fg-muted hover:text-fg",
+                s.id === stateId ? "border-brand bg-brand text-white" : "border-line text-fg-muted hover:text-fg",
               )}
             >
               {s.label}
@@ -213,7 +213,7 @@ export function HeartbeatSimulator() {
         </div>
         <EcgCanvas bpm={state.bpm} />
         <div aria-live="polite" className="rounded-2xl border border-line bg-bg-elev p-5">
-          <p className="font-display text-2xl font-bold uppercase">{state.label}</p>
+          <p className="font-display text-2xl font-bold">{state.label}</p>
           <p className="mt-1 text-fg-muted">{state.explanation}</p>
         </div>
         <SimulationLabel>

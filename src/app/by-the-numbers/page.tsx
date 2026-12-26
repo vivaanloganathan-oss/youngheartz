@@ -41,7 +41,7 @@ export default function ByTheNumbersPage() {
         eyebrow="Heart screening by the numbers"
         title={
           <>
-            Silent hearts <span className="text-heart">on the field</span>
+            Silent hearts <span className="text-cyan">on the field</span>
           </>
         }
         intro="Sudden cardiac arrest in young athletes is rare. But it is often the first sign of a hidden heart condition. Here is what the research shows, and what it means for screening."
@@ -150,7 +150,7 @@ export default function ByTheNumbersPage() {
             {screeningLessons.map((l) => (
               <li key={l.title}>
                 <Card className="h-full">
-                  <h3 className="font-display text-2xl font-bold uppercase">{l.title}</h3>
+                  <h3 className="font-display text-2xl font-bold">{l.title}</h3>
                   <p className="mt-2 text-fg-muted">{l.text}</p>
                   <SourceList ids={[l.source]} className="mt-4" />
                 </Card>
@@ -229,7 +229,7 @@ export default function ByTheNumbersPage() {
               <tbody>
                 {recommendedSchedule.map((r, i) => (
                   <tr key={r.age} className={i < recommendedSchedule.length - 1 ? "border-b border-line/60" : undefined}>
-                    <th scope="row" className="px-5 py-3 font-display text-lg font-bold uppercase whitespace-nowrap">
+                    <th scope="row" className="px-5 py-3 font-display text-lg font-bold whitespace-nowrap">
                       {r.age}
                     </th>
                     <td className="px-5 py-3">{r.what}</td>
@@ -248,7 +248,7 @@ export default function ByTheNumbersPage() {
             ].map(({ icon: Icon, title, text }) => (
               <Card key={title}>
                 <Icon aria-hidden className="size-6 text-cyan-ink" />
-                <h3 className="mt-3 font-display text-xl font-bold uppercase">{title}</h3>
+                <h3 className="mt-3 font-display text-xl font-bold">{title}</h3>
                 <p className="mt-1 text-sm text-fg-muted">{text}</p>
               </Card>
             ))}
@@ -268,7 +268,7 @@ export default function ByTheNumbersPage() {
           <dl className="mt-10 grid gap-5 md:grid-cols-2">
             {debate.map((d) => (
               <Card key={d.question}>
-                <dt className="font-display text-xl font-bold uppercase">{d.question}</dt>
+                <dt className="font-display text-xl font-bold">{d.question}</dt>
                 <dd className="mt-2 text-fg-muted">{d.answer}</dd>
               </Card>
             ))}

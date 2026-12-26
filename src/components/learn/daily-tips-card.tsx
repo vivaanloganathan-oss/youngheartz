@@ -55,7 +55,7 @@ function DailyTipsControls() {
       <div className="flex items-start gap-3">
         <Bell aria-hidden className="mt-1 size-6 shrink-0 text-cyan-ink" />
         <div className="flex-1">
-          <h2 className="font-display text-2xl font-bold uppercase">Daily Heart Tip</h2>
+          <h2 className="font-display text-2xl font-bold">Daily Heart Tip</h2>
           <p className="mt-1 text-fg-muted">
             Get one short, sourced heart-health tip a day: a fact, a myth to bust, or a warning sign to know. Tips are
             scheduled on this device only. Nothing is sent or tracked.

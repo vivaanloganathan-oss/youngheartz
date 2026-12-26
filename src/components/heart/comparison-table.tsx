@@ -22,10 +22,10 @@ export function ComparisonTable({ conditionLabel, rows, caption }: { conditionLa
               <th scope="col" className="p-4">
                 <span className="sr-only">Aspect</span>
               </th>
-              <th scope="col" className={cx("p-4 font-display text-lg font-bold uppercase", typicalCls)}>
+              <th scope="col" className={cx("p-4 font-display text-lg font-bold", typicalCls)}>
                 Typical heart
               </th>
-              <th scope="col" className="p-4 font-display text-lg font-bold uppercase text-cyan-ink">
+              <th scope="col" className="p-4 font-display text-lg font-bold text-cyan-ink">
                 {conditionLabel}
               </th>
             </tr>
@@ -47,7 +47,7 @@ export function ComparisonTable({ conditionLabel, rows, caption }: { conditionLa
       <ul className="space-y-3 sm:hidden" aria-label={caption}>
         {rows.map((r) => (
           <li key={r.aspect} className="rounded-2xl border border-line bg-bg-elev p-4">
-            <h4 className="font-display text-lg font-bold uppercase">{r.aspect}</h4>
+            <h4 className="font-display text-lg font-bold">{r.aspect}</h4>
             <dl className="mt-2 space-y-2 text-sm">
               <div className="border-l-4 border-emerald-500 pl-3">
                 <dt className={cx("text-xs font-bold uppercase tracking-wider", typicalCls)}>Typical heart</dt>

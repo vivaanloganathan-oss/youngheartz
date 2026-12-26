@@ -36,7 +36,7 @@ export function MythFact() {
               >
                 <span aria-hidden={isFlipped} className="absolute inset-0 flex flex-col rounded-3xl border border-line bg-navy p-6 text-white [backface-visibility:hidden]">
                   <span className="font-display text-sm font-bold uppercase tracking-[0.2em] text-heart">Myth</span>
-                  <span className="mt-3 flex-1 font-display text-2xl font-bold uppercase leading-tight">“{m.myth}”</span>
+                  <span className="mt-3 flex-1 font-display text-2xl font-bold leading-tight">“{m.myth}”</span>
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-cyan">
                     <RotateCcw aria-hidden className="size-4" /> Tap to reveal the fact
                   </span>

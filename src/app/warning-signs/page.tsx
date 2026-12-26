@@ -37,7 +37,7 @@ export default function WarningSignsPage() {
         eyebrow="Warning signs & athlete safety"
         title={
           <>
-            Know the <span className="text-heart">warning signs</span>
+            Know the <span className="text-red-ink">warning signs</span>
           </>
         }
         intro="Most athletes never have a heart problem. But knowing these signs — and acting on them — can save a life, including your own."
@@ -45,7 +45,7 @@ export default function WarningSignsPage() {
         <div className="flex max-w-3xl gap-4 rounded-2xl border-2 border-heart bg-heart/10 p-5">
           <Siren aria-hidden className="size-8 shrink-0 text-heart" />
           <div>
-            <p className="font-display text-2xl font-extrabold uppercase">Emergency? Call 911 now.</p>
+            <p className="font-display text-2xl font-bold">Emergency? Call 911 now.</p>
             <p className="mt-1 text-white/85">
               If someone collapses and is unresponsive and not breathing normally, call 911 (or your local emergency
               number), start CPR, and use an AED as soon as one is available.{" "}
@@ -70,12 +70,12 @@ export default function WarningSignsPage() {
             {warningSigns.map((w, i) => (
               <li key={w.id} id={w.id} className="scroll-mt-32 rounded-3xl border border-line bg-bg-elev p-6">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-heart font-display text-xl font-extrabold text-navy">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-heart font-display text-xl font-bold text-navy">
                     {i + 1}
                   </span>
                   <AlertOctagon aria-hidden className="size-5 text-red-ink" />
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold uppercase leading-tight">{w.title}</h3>
+                <h3 className="mt-4 font-display text-2xl font-bold leading-tight">{w.title}</h3>
                 <p className="mt-2">{w.description}</p>
                 <p className="mt-3 text-sm text-fg-muted">
                   <strong className="text-fg">Why it matters: </strong>
@@ -90,14 +90,14 @@ export default function WarningSignsPage() {
       <Section tone="navy" aria-labelledby="todo-heading">
         <Container>
           <Eyebrow tone="red">If you notice a warning sign</Eyebrow>
-          <h2 id="todo-heading" className="mt-2 font-display text-5xl font-extrabold uppercase">
+          <h2 id="todo-heading" className="mt-2 font-display text-5xl font-bold">
             Stop. Tell. Get checked.
           </h2>
           <ol className="mt-10 grid gap-4 md:grid-cols-4">
             {whatToDo.map((s, i) => (
               <li key={s.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <p className="font-display text-4xl font-extrabold text-heart">{i + 1}</p>
-                <p className="mt-2 font-display text-2xl font-bold uppercase">{s.title}</p>
+                <p className="font-display text-4xl font-bold text-heart">{i + 1}</p>
+                <p className="mt-2 font-display text-2xl font-bold">{s.title}</p>
                 <p className="mt-1 text-white/80">{s.text}</p>
               </li>
             ))}
@@ -124,8 +124,8 @@ export default function WarningSignsPage() {
               <thead>
                 <tr className="border-b border-line">
                   <th scope="col" className="p-4"><span className="sr-only">Feature</span></th>
-                  <th scope="col" className="p-4 font-display text-xl font-bold uppercase text-red-ink">Sudden cardiac arrest</th>
-                  <th scope="col" className="p-4 font-display text-xl font-bold uppercase text-cyan-ink">Heart attack</th>
+                  <th scope="col" className="p-4 font-display text-xl font-bold text-red-ink">Sudden cardiac arrest</th>
+                  <th scope="col" className="p-4 font-display text-xl font-bold text-cyan-ink">Heart attack</th>
                 </tr>
               </thead>
               <tbody>
@@ -156,7 +156,7 @@ export default function WarningSignsPage() {
               <details key={c.id} id={c.id} className="group scroll-mt-32 rounded-2xl border border-line bg-bg-elev">
                 <summary className="flex cursor-pointer list-none items-start gap-3 p-5 [&::-webkit-details-marker]:hidden">
                   <div className="flex-1">
-                    <h3 className="font-display text-2xl font-bold uppercase">{c.name}</h3>
+                    <h3 className="font-display text-2xl font-bold">{c.name}</h3>
                     <p className="text-fg-muted">{c.summary}</p>
                   </div>
                   <ChevronDown aria-hidden className="mt-2 size-5 shrink-0 transition group-open:rotate-180" />
@@ -194,10 +194,10 @@ export default function WarningSignsPage() {
               return (
                 <li key={s.id} className="flex flex-col rounded-3xl border border-line bg-bg-elev p-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-4xl font-extrabold text-red-ink">{i + 1}</span>
+                    <span className="font-display text-4xl font-bold text-red-ink">{i + 1}</span>
                     <Icon aria-hidden className="size-7 text-cyan-ink" />
                   </div>
-                  <h3 className="mt-3 font-display text-2xl font-bold uppercase">{s.title}</h3>
+                  <h3 className="mt-3 font-display text-2xl font-bold">{s.title}</h3>
                   <p className="mt-1 text-sm text-fg-muted">{s.text}</p>
                 </li>
               );

@@ -82,7 +82,7 @@ function PulseMath() {
       </div>
       <Slider label={`Beats counted in ${span} seconds`} value={beats} min={span === 15 ? 8 : 16} max={span === 15 ? 40 : 80} onChange={setBeats} />
       <p className="rounded-xl bg-bg-sunken p-4 text-center font-display text-3xl font-bold" aria-live="polite">
-        {beats} × {factor} = <span className="text-red-ink">{beats * factor}</span> beats per minute
+        {beats} × {factor} = <span className="text-brand-ink">{beats * factor}</span> beats per minute
       </p>
       <p className="text-xs text-fg-muted">
         This only shows the math. It isn&apos;t a health assessment, and nothing you enter is saved.
@@ -174,7 +174,7 @@ function CardiacOutput() {
       <p className="rounded-xl bg-bg-sunken p-4 text-center" aria-live="polite">
         <span className="block text-sm text-fg-muted">Cardiac output = heart rate × stroke volume</span>
         <span className="font-display text-3xl font-bold">
-          {hr} × {sv} mL = <span className="text-red-ink">{co.toFixed(1)} L/min</span>
+          {hr} × {sv} mL = <span className="text-brand-ink">{co.toFixed(1)} L/min</span>
         </span>
       </p>
       <div className="flex flex-wrap gap-2">

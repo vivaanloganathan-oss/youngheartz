@@ -60,14 +60,14 @@ export function CprPaceTrainer() {
           >
             <HeartPulse className="size-16 text-heart" />
           </div>
-          <p className="mt-4 font-display text-5xl font-extrabold leading-none">{count}</p>
+          <p className="mt-4 font-display text-5xl font-bold leading-none">{count}</p>
           <p className="text-sm text-fg-muted">
             compressions · {mm}:{ss}
           </p>
         </div>
 
         <div>
-          <h3 className="font-display text-3xl font-bold uppercase">CPR pace trainer</h3>
+          <h3 className="font-display text-3xl font-bold">CPR pace trainer</h3>
           <p className="mt-2 text-fg-muted">
             Hands-Only CPR on a teen or adult means pushing hard and fast in the center of the chest at{" "}
             <strong className="text-fg">100–120 compressions a minute</strong>. Start the trainer and push along with

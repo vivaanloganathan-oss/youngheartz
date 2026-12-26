@@ -20,7 +20,6 @@ import {
   ButtonLink,
   Card,
   Container,
-  CourtLines,
   EcgLine,
   Eyebrow,
   Section,
@@ -53,23 +52,18 @@ export default function Home() {
   return (
     <>
       {/* HERO — the id marks the home page for RouteRecovery */}
-      <div id="home-page" className="relative overflow-hidden bg-navy text-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <CourtLines className="absolute inset-0 h-full w-full text-white/[0.05]" />
-          <div className="absolute -left-40 top-20 size-[32rem] rounded-full bg-heart/20 blur-3xl" />
-          <div className="absolute -right-20 -top-20 size-[28rem] rounded-full bg-cyan/15 blur-3xl" />
-        </div>
+      <div id="home-page" data-theme="dark" className="relative overflow-hidden bg-gradient-to-br from-navy to-navy-2 text-white">
         <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
           <div>
             <p className="font-display text-sm font-bold uppercase tracking-[0.25em] text-cyan">
               Train Smart · Play Strong · Know Your Heart
             </p>
-            <h1 className="mt-4 font-display text-6xl font-extrabold uppercase leading-[0.85] tracking-tight sm:text-7xl lg:text-8xl">
+            <h1 className="mt-4 font-display text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
               Your heart.
               <br />
               Your game.
               <br />
-              <span className="text-heart">Your future.</span>
+              <span className="text-cyan">Your future.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/80 text-pretty">
               Every athlete trains their body. Great athletes also understand their heart. Discover the science behind
@@ -83,11 +77,10 @@ export default function Home() {
                 Enter the Heart Lab <FlaskConical aria-hidden className="size-4" />
               </ButtonLink>
             </div>
-            <EcgLine className="mt-12 h-14 w-full max-w-xl text-heart" />
+            <EcgLine className="mt-12 h-14 w-full max-w-xl text-cyan/70" />
           </div>
           <div className="relative mx-auto w-full max-w-md">
-            <div aria-hidden className="absolute inset-8 rounded-full bg-heart/20 blur-3xl" />
-            <div className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur">
+                        <div className="relative rounded-3xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur">
               <div data-theme="dark" className="bg-transparent text-white">
                 <HeartDiagram showFlow className="heart-pulse h-auto w-full" />
               </div>
@@ -109,7 +102,7 @@ export default function Home() {
             eyebrow="Why this matters"
             title={
               <>
-                The hidden risk on <span className="text-red-ink">every team</span>
+                The hidden risk on <span className="text-brand-ink">every team</span>
               </>
             }
             intro="Sudden cardiac arrest in young athletes is rare. When it happens, it is often the very first sign of a heart condition no one knew about."
@@ -117,7 +110,7 @@ export default function Home() {
 
           {/* 1. It strikes without warning */}
           <div className="mt-10">
-            <h3 className="font-display text-2xl font-bold uppercase">1. It often strikes without warning</h3>
+            <h3 className="font-display text-2xl font-bold">1. It often strikes without warning</h3>
             <ul className="mt-4 grid gap-5 sm:grid-cols-3">
               {[
                 { stat: "~43", text: "young U.S. competitive athletes die of sudden cardiac causes every year. That's a minimum: no official count exists.", source: "peterson-2021" },
@@ -126,7 +119,7 @@ export default function Home() {
               ].map((f) => (
                 <li key={f.stat}>
                   <Card className="flex h-full flex-col">
-                    <p className="font-display text-6xl font-extrabold leading-none text-red-ink">{f.stat}</p>
+                    <p className="font-display text-6xl font-bold leading-none text-brand-ink">{f.stat}</p>
                     <p className="mt-3 flex-1 text-fg-muted">{f.text}</p>
                   </Card>
                 </li>
@@ -137,7 +130,7 @@ export default function Home() {
           {/* 2. Who is most at risk, and why */}
           <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="space-y-3">
-              <h3 className="font-display text-2xl font-bold uppercase">2. Who is most at risk</h3>
+              <h3 className="font-display text-2xl font-bold">2. Who is most at risk</h3>
               <BarChart
                 title="Cardiac arrest or death, U.S. athletes"
                 unit="per 100,000 athletes per year"
@@ -147,7 +140,7 @@ export default function Home() {
               />
             </div>
             <div className="space-y-3">
-              <h3 className="font-display text-2xl font-bold uppercase">…and why</h3>
+              <h3 className="font-display text-2xl font-bold">…and why</h3>
               <Card className="space-y-4">
                 {[
                   { k: "Boys", v: "High school boys face about 5 times the risk of girls, and 84% of cases nationally are male." },
@@ -156,7 +149,7 @@ export default function Home() {
                   { k: "Intense effort", v: "Hard training and competition can trigger a dangerous heart rhythm in someone with one of these conditions." },
                 ].map(({ k, v }) => (
                   <div key={k} className="flex gap-3">
-                    <HeartPulse aria-hidden className="mt-1 size-5 shrink-0 text-red-ink" />
+                    <HeartPulse aria-hidden className="mt-1 size-5 shrink-0 text-brand-ink" />
                     <p>
                       <strong>{k}.</strong> <span className="text-fg-muted">{v}</span>
                     </p>
@@ -167,8 +160,8 @@ export default function Home() {
           </div>
 
           {/* 3. What to do first */}
-          <div className="mt-14 rounded-3xl border-2 border-heart bg-heart/5 p-6 sm:p-8">
-            <h3 className="font-display text-3xl font-extrabold uppercase">3. Your first step, today</h3>
+          <div className="mt-14 rounded-3xl border-2 border-brand/30 bg-brand/5 p-6 sm:p-8">
+            <h3 className="font-display text-3xl font-bold">3. Your first step, today</h3>
             <p className="mt-2 max-w-3xl text-fg-muted">
               Where young athletes are screened with an ECG, deaths fall. In Italy they dropped <strong className="text-fg">89%</strong>.
               And at U.S. high schools with AED programs, <strong className="text-fg">16 of 18</strong> student-athletes who had a cardiac
@@ -181,8 +174,8 @@ export default function Home() {
                 { title: "Never ignore the signs", text: "Fainting or chest pain during exercise means stop and get checked. Learn CPR and find out where the AED is at your school." },
               ].map((s, i) => (
                 <li key={s.title} className="rounded-2xl border border-line bg-bg-elev p-5">
-                  <span className="font-display text-4xl font-extrabold text-red-ink">{i + 1}</span>
-                  <p className="mt-1 font-display text-xl font-bold uppercase">{s.title}</p>
+                  <span className="font-display text-4xl font-bold text-brand-ink">{i + 1}</span>
+                  <p className="mt-1 font-display text-xl font-bold">{s.title}</p>
                   <p className="mt-1 text-sm text-fg-muted">{s.text}</p>
                 </li>
               ))}
@@ -224,8 +217,8 @@ export default function Home() {
               { icon: Repeat, title: "Powers recovery", text: "After effort, circulation restores balance, cools you down, and supports repair between sessions." },
             ].map(({ icon: Icon, title, text }) => (
               <Card key={title}>
-                <Icon aria-hidden className="size-8 text-red-ink" />
-                <h3 className="mt-4 font-display text-2xl font-bold uppercase">{title}</h3>
+                <Icon aria-hidden className="size-8 text-brand-ink" />
+                <h3 className="mt-4 font-display text-2xl font-bold">{title}</h3>
                 <p className="mt-2 text-fg-muted">{text}</p>
               </Card>
             ))}
@@ -255,7 +248,7 @@ export default function Home() {
               { n: "04", title: "Recovery follows", text: "After you stop, heart rate falls quickly at first, then gradually." },
             ].map((s) => (
               <li key={s.n} className="flex gap-4 rounded-2xl border border-line bg-bg-elev p-5">
-                <span className="font-display text-3xl font-extrabold text-cyan-ink">{s.n}</span>
+                <span className="font-display text-3xl font-bold text-cyan-ink">{s.n}</span>
                 <div>
                   <p className="font-bold">{s.title}</p>
                   <p className="text-sm text-fg-muted">{s.text}</p>
@@ -272,8 +265,8 @@ export default function Home() {
           <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
             <div>
               <Eyebrow tone="red">Know the warning signs</Eyebrow>
-              <h2 id="warn-heading" className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.9]">
-                Symptoms you should <span className="text-heart">never</span> ignore
+              <h2 id="warn-heading" className="mt-2 font-display text-5xl font-bold leading-tight">
+                Symptoms you should <span className="text-cyan">never</span> ignore
               </h2>
               <p className="mt-4 text-white/80">
                 If you notice any of these, <strong className="text-white">stop the activity, tell a coach or parent, and get evaluated</strong>{" "}
@@ -311,9 +304,9 @@ export default function Home() {
                   className="group flex h-full flex-col rounded-2xl border border-line bg-bg-elev p-5 transition hover:-translate-y-1 hover:border-cyan"
                 >
                   <Icon aria-hidden className="size-7 text-cyan-ink" />
-                  <span className="mt-4 font-display text-xl font-bold uppercase leading-tight">{title}</span>
+                  <span className="mt-4 font-display text-xl font-bold leading-tight">{title}</span>
                   <span className="mt-2 flex-1 text-sm text-fg-muted">{text}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-red-ink">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-ink">
                     Open lab <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -340,10 +333,10 @@ export default function Home() {
                   className="group flex h-full flex-col rounded-2xl border border-line bg-bg-elev p-6 transition hover:-translate-y-1 hover:border-cyan"
                 >
                   <span className="font-display text-sm font-bold uppercase tracking-[0.2em] text-cyan-ink">Step {i + 1}</span>
-                  <step.icon aria-hidden className="mt-3 size-8 text-red-ink" />
-                  <span className="mt-3 font-display text-3xl font-extrabold uppercase leading-none">{step.title}</span>
+                  <step.icon aria-hidden className="mt-3 size-8 text-brand-ink" />
+                  <span className="mt-3 font-display text-3xl font-bold leading-none">{step.title}</span>
                   <span className="mt-2 flex-1 text-sm text-fg-muted">{step.text}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-red-ink">
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-ink">
                     {step.cta} <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -371,7 +364,7 @@ export default function Home() {
               return (
                 <li key={f.id}>
                   <Card className="flex h-full flex-col">
-                    <p className="font-display text-5xl font-extrabold text-red-ink">{f.stat}</p>
+                    <p className="font-display text-5xl font-bold text-brand-ink">{f.stat}</p>
                     <p className="mt-2 flex-1 text-fg-muted">{f.text}</p>
                     <a
                       href={ref.url}
@@ -401,7 +394,7 @@ export default function Home() {
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <Card>
               <Users aria-hidden className="size-8 text-cyan-ink" />
-              <h3 className="mt-4 font-display text-3xl font-bold uppercase">For parents & guardians</h3>
+              <h3 className="mt-4 font-display text-3xl font-bold">For parents & guardians</h3>
               <ul className="mt-3 list-disc space-y-1 pl-5 text-fg-muted">
                 <li>Gather your family heart history</li>
                 <li>Prepare for sports physicals</li>
@@ -412,8 +405,8 @@ export default function Home() {
               </ButtonLink>
             </Card>
             <Card>
-              <Megaphone aria-hidden className="size-8 text-red-ink" />
-              <h3 className="mt-4 font-display text-3xl font-bold uppercase">For coaches & trainers</h3>
+              <Megaphone aria-hidden className="size-8 text-brand-ink" />
+              <h3 className="mt-4 font-display text-3xl font-bold">For coaches & trainers</h3>
               <ul className="mt-3 list-disc space-y-1 pl-5 text-fg-muted">
                 <li>Build and rehearse an emergency action plan</li>
                 <li>Make reporting symptoms the norm</li>

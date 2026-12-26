@@ -41,7 +41,7 @@ export default function CongenitalPage() {
         eyebrow="Congenital heart conditions"
         title={
           <>
-            Born with it. <span className="text-heart">Built to play.</span>
+            Born with it. <span className="text-cyan">Built to play.</span>
           </>
         }
         intro="Congenital heart conditions are differences in the heart's structure that are present from birth. Many athletes with them stay active — with the right plan from their care team."
@@ -69,7 +69,7 @@ export default function CongenitalPage() {
               return (
                 <li key={f.stat}>
                   <Card className="flex h-full flex-col">
-                    <p className="font-display text-4xl font-extrabold text-red-ink">{f.stat}</p>
+                    <p className="font-display text-4xl font-bold text-brand-ink">{f.stat}</p>
                     <p className="mt-2 flex-1 text-fg-muted">{f.text}</p>
                     <a href={ref.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-6 items-center text-xs text-fg-muted underline underline-offset-2 hover:text-fg">
                       Source: {ref.organization}
@@ -111,7 +111,7 @@ export default function CongenitalPage() {
             <HeartComparison />
           </div>
 
-          <h3 className="mt-16 font-display text-3xl font-extrabold uppercase">The big picture</h3>
+          <h3 className="mt-16 font-display text-3xl font-bold">The big picture</h3>
           <div className="mt-6">
             <ComparisonTable
               conditionLabel="Congenital heart condition"
@@ -151,7 +151,7 @@ export default function CongenitalPage() {
             {sportsPoints.map((p) => (
               <Card key={p.title} className="flex flex-col">
                 <CheckCircle2 aria-hidden className="size-7 text-emerald-600" />
-                <h3 className="mt-3 font-display text-2xl font-bold uppercase">{p.title}</h3>
+                <h3 className="mt-3 font-display text-2xl font-bold">{p.title}</h3>
                 <p className="mt-1 flex-1 text-fg-muted">{p.text}</p>
                 <SourceList ids={p.sources} className="mt-4" />
               </Card>
@@ -169,7 +169,7 @@ export default function CongenitalPage() {
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <Eyebrow tone="red">Every athlete, every time</Eyebrow>
-            <h2 id="ws-heading" className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.9]">
+            <h2 id="ws-heading" className="mt-2 font-display text-5xl font-bold leading-tight">
               Know when to stop
             </h2>
             <p className="mt-4 text-white/80">
@@ -217,7 +217,7 @@ export default function CongenitalPage() {
           <div className="mt-14 rounded-3xl border border-line bg-bg-elev p-6 sm:p-8">
             <div className="flex items-center gap-3">
               <HeartHandshake aria-hidden className="size-8 text-cyan-ink" />
-              <h3 className="font-display text-3xl font-extrabold uppercase">For coaches & teammates</h3>
+              <h3 className="font-display text-3xl font-bold">For coaches & teammates</h3>
             </div>
             <ul className="mt-5 grid gap-3 md:grid-cols-2">
               {coachTips.map((t) => (

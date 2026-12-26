@@ -16,7 +16,7 @@ export default function StoriesPage() {
         eyebrow="Athlete stories"
         title={
           <>
-            Speak up. <span className="text-heart">Step up.</span>
+            Speak up. <span className="text-cyan">Step up.</span>
           </>
         }
         intro="Short stories that show heart-smart choices in action."
@@ -37,7 +37,7 @@ export default function StoriesPage() {
                 <Pill>{s.sport}</Pill>
                 <Pill>Fictional composite</Pill>
               </div>
-              <h2 id={`${s.id}-title`} className="mt-4 font-display text-4xl font-extrabold uppercase leading-none">
+              <h2 id={`${s.id}-title`} className="mt-4 font-display text-4xl font-bold leading-none">
                 {s.title}
               </h2>
               <p className="mt-1 text-sm font-semibold text-fg-muted">{s.athlete}</p>
@@ -48,7 +48,7 @@ export default function StoriesPage() {
               </div>
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-navy p-5 text-white">
                 <p>
-                  <span className="font-display text-lg font-bold uppercase text-heart">The lesson: </span>
+                  <span className="font-display text-lg font-bold text-heart">The lesson: </span>
                   {s.lesson}
                 </p>
                 <Link href={s.learnMore.href} className="inline-flex items-center gap-1 font-bold text-cyan underline-offset-2 hover:underline">

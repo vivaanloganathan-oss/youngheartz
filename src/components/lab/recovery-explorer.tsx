@@ -53,7 +53,7 @@ export function RecoveryExplorer() {
                   }}
                   className={cx(
                     "rounded-xl border px-3 py-2 text-sm font-bold",
-                    intensity === l.id ? "border-heart bg-heart text-navy" : "border-line text-fg-muted hover:text-fg",
+                    intensity === l.id ? "border-brand bg-brand text-white" : "border-line text-fg-muted hover:text-fg",
                   )}
                 >
                   {l.label}

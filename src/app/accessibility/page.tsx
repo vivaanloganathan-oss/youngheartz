@@ -35,7 +35,7 @@ export default function AccessibilityPage() {
       <Section>
         <Container className="max-w-3xl space-y-10">
           <section>
-            <h2 className="font-display text-3xl font-extrabold uppercase">What we&apos;ve built in</h2>
+            <h2 className="font-display text-3xl font-bold">What we&apos;ve built in</h2>
             <ul className="mt-4 list-disc space-y-2 pl-6 text-lg text-fg-muted">
               {features.map((f) => (
                 <li key={f}>{f}</li>
@@ -43,7 +43,7 @@ export default function AccessibilityPage() {
             </ul>
           </section>
           <section>
-            <h2 className="font-display text-3xl font-extrabold uppercase">Known limitations</h2>
+            <h2 className="font-display text-3xl font-bold">Known limitations</h2>
             <ul className="mt-4 list-disc space-y-2 pl-6 text-lg text-fg-muted">
               {limitations.map((f) => (
                 <li key={f}>{f}</li>
@@ -51,7 +51,7 @@ export default function AccessibilityPage() {
             </ul>
           </section>
           <section>
-            <h2 className="font-display text-3xl font-extrabold uppercase">Feedback</h2>
+            <h2 className="font-display text-3xl font-bold">Feedback</h2>
             <p className="mt-3 text-lg text-fg-muted">
               If something doesn&apos;t work for you, we want to know. Email{" "}
               <a href={`mailto:${site.contactEmail}`} className="font-semibold text-fg underline underline-offset-2">
