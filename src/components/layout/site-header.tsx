@@ -61,14 +61,14 @@ export function SiteHeader() {
           </Link>
 
           <nav aria-label="Main" className="ml-auto hidden xl:block">
-            <ul className="flex items-center gap-1">
-              {mainNav.map((item) => (
+            <ul className="flex items-center gap-0.5">
+              {mainNav.filter((item) => item.href !== "/").map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cx(
-                      "rounded-full px-3 py-2 text-sm font-semibold text-fg-muted hover:text-fg",
+                      "whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold text-fg-muted hover:text-fg",
                       isActive(item.href) && "bg-brand/10 text-brand-ink",
                     )}
                   >
@@ -111,7 +111,7 @@ export function SiteHeader() {
           className="max-h-[calc(100dvh-6rem)] overflow-y-auto border-t border-line xl:hidden"
         >
           <ul className="mx-auto grid max-w-7xl gap-1 px-4 py-4 sm:grid-cols-2 sm:px-6">
-            {[...mainNav, { href: "/by-the-numbers", label: "By the Numbers" }, { href: "/find-and-treat", label: "Find It. Treat It." }, { href: "/quiz", label: "Knowledge Challenge" }, { href: "/dashboard", label: "My Dashboard" }].map(
+            {[...mainNav, { href: "/by-the-numbers", label: "By the Numbers" }, { href: "/quiz", label: "Knowledge Challenge" }, { href: "/dashboard", label: "My Dashboard" }].map(
               (item) => (
                 <li key={item.href}>
                   <Link
