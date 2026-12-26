@@ -79,11 +79,11 @@ export default function AboutPage() {
             <figure className="overflow-hidden rounded-3xl border border-line bg-bg-elev shadow-sm">
               <Image
                 src="/images/vivaan-loganathan.jpg"
-                alt="Vivaan Loganathan in a white number 7 soccer uniform, dribbling the ball on the field"
-                width={575}
-                height={720}
+                alt="Portrait of Vivaan Loganathan, smiling, in a white T-shirt"
+                width={640}
+                height={640}
                 unoptimized
-                className="aspect-[4/5] h-auto w-full object-cover"
+                className="aspect-square h-auto w-full object-cover"
               />
               <figcaption className="px-5 py-4">
                 <p className="font-display text-lg font-bold text-fg">Vivaan Loganathan</p>
