@@ -7,6 +7,7 @@ import { quizSets } from "@/content/quizzes";
 import { topics } from "@/content/topics";
 import { useHydrated, useProgress } from "@/lib/progress";
 import { Button, ButtonLink, Card } from "@/components/ui";
+import { DailyTipsCard } from "./daily-tips-card";
 
 const quizList = [
   ...quizSets.map((q) => ({ id: q.id, title: q.title, href: `/quiz#${q.id}`, description: q.description })),
@@ -162,6 +163,8 @@ export function Dashboard() {
           </ul>
         </Card>
       </div>
+
+      <DailyTipsCard />
 
       <Card className="border-dashed">
         <h2 className="font-display text-2xl font-bold uppercase">Your data</h2>

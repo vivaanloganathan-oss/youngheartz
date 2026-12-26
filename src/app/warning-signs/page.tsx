@@ -20,6 +20,7 @@ import {
   warningSigns,
   whatToDo,
 } from "@/content/warning-signs";
+import { CprPaceTrainer } from "@/components/lab/cpr-pace-trainer";
 
 export const metadata: Metadata = {
   title: "Know the Warning Signs",
@@ -202,6 +203,9 @@ export default function WarningSignsPage() {
               );
             })}
           </ol>
+          <div className="mt-8">
+            <CprPaceTrainer />
+          </div>
           <Callout tone="warning" title="Awareness, not certification" className="mt-8">
             This page builds awareness only. Hands-on CPR and AED training from a recognized provider is the best way to
             be ready. Ask your school, team, or community organizations about classes.
@@ -212,6 +216,9 @@ export default function WarningSignsPage() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/quiz#what-would-you-do">Try “What Would You Do?”</ButtonLink>
+            <ButtonLink href="/by-the-numbers" variant="secondary">
+              See the numbers
+            </ButtonLink>
             <ButtonLink href="/resources#coaches" variant="secondary">
               Emergency action plan checklist
             </ButtonLink>

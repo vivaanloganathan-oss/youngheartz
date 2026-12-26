@@ -6,6 +6,7 @@ import { useSafeReducedMotion } from "@/lib/motion";
 import { activityStates } from "@/content/labs";
 import { useProgress } from "@/lib/progress";
 import { SimulationLabel, cx } from "@/components/ui";
+import { haptic, useIsNativeApp } from "@/lib/native";
 
 /** Stylised waveform for one beat. `t` is seconds since the beat started. NOT a clinical ECG. */
 function wave(t: number, period: number) {
@@ -141,8 +142,17 @@ export function HeartbeatSimulator() {
   const [stateId, setStateId] = useState("rest");
   const reduced = useSafeReducedMotion();
   const { markLabVisited } = useProgress();
+  const isNative = useIsNativeApp();
+  const [feel, setFeel] = useState(false);
   const state = activityStates.find((s) => s.id === stateId)!;
   const period = 60 / state.bpm;
+
+  // "Feel the beat": a haptic tap at the simulated rate (native app only).
+  useEffect(() => {
+    if (!feel) return;
+    const id = window.setInterval(() => haptic("light"), period * 1000);
+    return () => window.clearInterval(id);
+  }, [feel, period]);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr]">
@@ -165,6 +175,19 @@ export function HeartbeatSimulator() {
           <span className="ml-2 text-2xl text-fg-muted">BPM</span>
         </p>
         <p className="mt-1 text-sm text-fg-muted">Illustrative value for “{state.label}”</p>
+        {isNative && (
+          <button
+            type="button"
+            aria-pressed={feel}
+            onClick={() => setFeel((f) => !f)}
+            className={cx(
+              "mt-4 rounded-full border px-4 py-2 text-sm font-bold",
+              feel ? "border-heart bg-heart text-navy" : "border-line text-fg-muted hover:text-fg",
+            )}
+          >
+            {feel ? "Stop feeling the beat" : "Feel the beat"}
+          </button>
+        )}
       </div>
 
       <div className="space-y-5">

@@ -5,6 +5,7 @@ import { useId, useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, RotateCcw, Trophy, XCircle } from "lucide-react";
 import type { Question } from "@/content/types";
 import { Button, Pill, cx } from "@/components/ui";
+import { haptic } from "@/lib/native";
 
 const kindLabel = {
   "multiple-choice": "Multiple choice",
@@ -37,12 +38,14 @@ export function QuizEngine({ questions, onFinish, passMark, finishLabel = "See r
     if (choice === null) return;
     setAnswered(true);
     setResults((r) => [...r, choice === q.answerIndex]);
+    haptic(choice === q.answerIndex ? "success" : "error");
   };
 
   const next = () => {
     if (index + 1 >= questions.length) {
       setDone(true);
       onFinish?.(score, questions.length);
+      haptic("medium");
     } else {
       setIndex((i) => i + 1);
       setChoice(null);
@@ -165,7 +168,10 @@ export function QuizEngine({ questions, onFinish, passMark, finishLabel = "See r
                   name={`${groupId}-${q.id}`}
                   checked={choice === i}
                   disabled={answered}
-                  onChange={() => setChoice(i)}
+                  onChange={() => {
+                    setChoice(i);
+                    haptic("light");
+                  }}
                   className="mt-1 accent-[#20C7E8]"
                 />
                 <span className="flex-1">{opt}</span>

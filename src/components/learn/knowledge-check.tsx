@@ -5,6 +5,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 import type { Question } from "@/content/types";
 import { useProgress } from "@/lib/progress";
 import { Button, cx } from "@/components/ui";
+import { haptic } from "@/lib/native";
 
 /** Single-question check with immediate feedback. Records completion locally. */
 export function KnowledgeCheck({ question, topicId }: { question: Question; topicId: string }) {
@@ -57,7 +58,9 @@ export function KnowledgeCheck({ question, topicId }: { question: Question; topi
           disabled={choice === null}
           onClick={() => {
             setSubmitted(true);
-            if (choice === question.answerIndex) markTopicCheck(topicId);
+            const right = choice === question.answerIndex;
+            if (right) markTopicCheck(topicId);
+            haptic(right ? "success" : "error");
           }}
         >
           Check answer
